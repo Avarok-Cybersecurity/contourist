@@ -7,3 +7,4 @@ site/dist
 site/node_modules
 .DS_Store
 *.wasm.map
+js/wasm/
