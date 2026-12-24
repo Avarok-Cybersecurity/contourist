@@ -1,0 +1,40 @@
+{
+  "fetched": [
+    {
+      "file": "earth-apollo17.jpg",
+      "kind": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/960px-The_Earth_seen_from_Apollo_17.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+      "licence": "Public domain (NASA)",
+      "sha256": "16eaa54446f761a80ee8de604107b66432a1e6b489aa99d4777dc92765fae80a"
+    },
+    {
+      "file": "hokusai-great-wave.jpg",
+      "kind": "drawing",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/960px-Tsunami_by_hokusai_19th_century.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+      "licence": "Public domain",
+      "sha256": "f615e079c64a69bcb50bd6c832c9d5d35359077c216ed90bf5806ef28df01c0c"
+    },
+    {
+      "file": "e-coli-tem.png",
+      "kind": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Escherichia_coli_flagella_TEM.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Escherichia_coli_flagella_TEM.png",
+      "licence": "Public domain",
+      "sha256": "370078e7879241342df889b048aaaea27468ae7ed2a8c9509e1f1b16fbdb465e"
+    },
+    {
+      "file": "gray-anatomy-190.png",
+      "kind": "drawing",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Gray190.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Gray190.png",
+      "licence": "Public domain (Gray's Anatomy, 1918)",
+      "sha256": "80dda9e8bd85252d218f49e2052c1997cb1f2207ccdcd0306732763eb4deef43"
+    }
+  ],
+  "generated": [
+    { "file": "generated-shapes-1024.png", "kind": "drawing", "width": 1024, "height": 1024, "seed": 1 },
+    { "file": "generated-gradient-640.jpg", "kind": "photo", "width": 640, "height": 480, "seed": 2 }
+  ]
+}

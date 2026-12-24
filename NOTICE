@@ -1,0 +1,17 @@
+contourist
+Copyright 2026 Thomas Braun
+
+Licensed under the MIT License or the Apache License, Version 2.0, at your option.
+
+contourist is an independent implementation of the public interface of the npm package
+potrace 2.1.8. It was written from a behavioural specification of that interface (recorded by
+running the package as a black box), from Peter Selinger's paper "Potrace: a polygon-based
+tracing algorithm" (2003), and from the SVG standard. It contains no code from potrace, from the
+original C potrace, or from any other copyleft source, and none of its code was translated from
+them.
+
+contourist calls, but does not include or derive code from, these permissive packages at run
+time: jimp 0.14 (MIT), and through jimp, jpeg-js (BSD-3-Clause, with parts under Apache-2.0)
+and exif-parser (MIT).
+
+The WebAssembly module statically links the Rust crates listed in THIRD-PARTY-NOTICES.md.

@@ -7,3 +7,6 @@ site/dist
 site/node_modules
 .DS_Store
 *.wasm.map
+js/wasm/
+bench/inputs/
+compat/oracle/node_modules/

@@ -1,0 +1,66 @@
+{
+  "name": "@avarok/contourist",
+  "version": "0.1.0",
+  "description": "Bitmap to SVG tracing with the potrace 2.1.8 interface and byte-identical output; the tracer is Rust compiled to WebAssembly.",
+  "keywords": [
+    "potrace",
+    "trace",
+    "tracing",
+    "vectorize",
+    "vectorise",
+    "bitmap",
+    "svg",
+    "posterize",
+    "image",
+    "webassembly",
+    "wasm",
+    "rust"
+  ],
+  "homepage": "https://contourist.avarok.net",
+  "bugs": {
+    "url": "https://github.com/Avarok-Cybersecurity/contourist/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Avarok-Cybersecurity/contourist.git"
+  },
+  "author": "Thomas Braun",
+  "license": "MIT OR Apache-2.0",
+  "main": "js/index.js",
+  "types": "js/index.d.ts",
+  "files": [
+    "js/*.js",
+    "js/index.d.ts",
+    "js/wasm/contourist_wasm.js",
+    "js/wasm/contourist_wasm_bg.wasm",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:wasm": "sh scripts/build-wasm.sh",
+    "build:types": "node scripts/gen-types.mjs",
+    "build": "npm run build:wasm && npm run build:types",
+    "test": "node --test --test-concurrency=4 test/*.test.js",
+    "test:golden": "node --test test/golden.test.js",
+    "differential": "node compat/differential/run.mjs",
+    "upstream-suite": "bash compat/run-upstream-suite.sh --expect 42",
+    "bench": "node bench/fetch.mjs && node bench/run.mjs",
+    "bench:charts": "node scripts/bench-charts.mjs",
+    "check:types": "node scripts/gen-types.mjs --check && tsc --noEmit --strict --types node test/types-usage.ts",
+    "decode-differential": "node compat/decode/run.mjs",
+    "oracle:install": "npm ci --prefix compat/oracle",
+    "bench:fetch": "node bench/fetch.mjs"
+  },
+  "dependencies": {
+    "jimp": "^0.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

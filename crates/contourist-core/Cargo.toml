@@ -1,0 +1,21 @@
+[package]
+name = "contourist-core"
+description = "Bitmap-to-SVG tracing core of contourist: luminance, thresholds, path decomposition, polygon and curve fitting and SVG path text. Pure Rust, no I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+keywords = ["potrace", "tracing", "vectorize", "svg", "bitmap"]
+categories = ["graphics", "multimedia::images"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest = { version = "1.11", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

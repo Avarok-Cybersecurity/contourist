@@ -1,0 +1,56 @@
+{
+  "name": "contourist",
+  "inputs": [
+    "bench/results/2026-12-24-apple-m3-max.jsonl"
+  ],
+  "docs": [
+    "README.md",
+    "docs/design/05-bench.md"
+  ],
+  "chartDir": "assets",
+  "imageCount": 6,
+  "singleThread": [
+    "e2e",
+    "decoded",
+    "posterize4"
+  ],
+  "headline": {
+    "workload": "e2e",
+    "threads": [
+      1,
+      4,
+      16
+    ]
+  },
+  "workloadNames": {
+    "e2e": "end to end",
+    "decoded": "decoded input",
+    "posterize4": "posterize, 4 steps"
+  },
+  "series": [
+    "contourist",
+    "potrace"
+  ],
+  "themes": {
+    "light": {
+      "surface": "#fcfcfb",
+      "text": "#17151f",
+      "muted": "#55516a",
+      "grid": "#e4e2ea",
+      "colors": [
+        "#0f766e",
+        "#9ca3af"
+      ]
+    },
+    "dark": {
+      "surface": "#16131f",
+      "text": "#f1eefb",
+      "muted": "#b9b2cf",
+      "grid": "#2e2a3b",
+      "colors": [
+        "#2dd4bf",
+        "#6b7280"
+      ]
+    }
+  }
+}
