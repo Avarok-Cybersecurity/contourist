@@ -115,6 +115,5 @@ a test of the same name in `test/compat-defects.test.js` or the Rust tests.
 
 | Item | contourist |
 |------|------------|
-| SVG documents, path data and number formatting | same, byte for byte, on 1,254 of the 1,258 golden cases and 4,997 of 5,000 random differential cases |
-| The rest (4 golden, 3 differential cases) | differs: a curve-optimisation decision in near-symmetric shapes. contourist joins (or keeps apart) two curve segments where potrace does the opposite, because the two compute an intermediate value that is within rounding error of the acceptance limit. Both results stay within `optTolerance` of the traced outline. Listed in `test/golden-known.json` |
+| SVG documents, path data and number formatting | same, byte for byte, on all 1,258 golden cases and on every random differential case (10,000 images, seeds 1 to 10,000) |
 | Engine requirement | Node.js 20 or later (potrace: any) |

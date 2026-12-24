@@ -1,7 +1,7 @@
 // The differential test: --count random cases (default 5000) from --seed, split over
 // --workers worker threads (default 4), each compared byte for byte with potrace 2.1.8.
 // Fails on any mismatch that is not in curve optimisation, or when those exceed --max-opticurve
-// (a fraction, default 0.002). Prints one JSON summary line.
+// (a fraction, default 0). Prints one JSON summary line.
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
@@ -25,7 +25,7 @@ if (!isMainThread) {
   const count = required('count', 5000);
   const first = required('seed', 1);
   const workers = Math.min(required('workers', 4), 4);
-  const maxOpticurve = required('max-opticurve', 0.002);
+  const maxOpticurve = required('max-opticurve', 0);
   const results = [];
   await Promise.all(Array.from({ length: workers }, (_, k) => new Promise((resolve, reject) => {
     const seeds = [];

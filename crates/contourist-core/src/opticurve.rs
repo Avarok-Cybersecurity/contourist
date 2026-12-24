@@ -126,7 +126,12 @@ impl Context<'_> {
             }
         }
         let (p0, p1, p2, p3) = (self.end(i), self.at(i + 1), self.at(j), self.end(j));
-        let area = self.areac[j] - self.areac[i] - dpara(self.v[0], p0, p3) / 2.0;
+        // A run that wraps past segment 0 takes the whole outline's area last, after the
+        // difference: added in another order, the sum rounds differently.
+        let mut area = self.areac[j % m] - self.areac[i] - dpara(self.v[0], p0, p3) / 2.0;
+        if j >= m {
+            area += self.areac[m];
+        }
         let a1 = dpara(p0, p1, p2);
         let a2 = dpara(p0, p1, p3);
         let a3 = dpara(p0, p2, p3);
@@ -167,7 +172,7 @@ impl Context<'_> {
                 return None;
             }
             let mut d1 = dpara(a, b, pt) / d;
-            let mut d2 = dpara(a, b, self.at(k + 1)) / d * 0.75 * self.segs[(k + 1) % m].alpha;
+            let mut d2 = dpara(a, b, self.at(k + 1)) / d * (0.75 * self.segs[(k + 1) % m].alpha);
             if d2 < 0.0 {
                 d1 = -d1;
                 d2 = -d2;

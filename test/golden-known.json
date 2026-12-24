@@ -1,9 +1,0 @@
-{
-  "reason": "Curve optimisation in a near-degenerate configuration: the tangency equation of a candidate merge is quadratic only through rounding noise (its leading coefficient is a few ulps from zero), so accepting or rejecting the merge depends on the last bits of the control points. contourist and potrace round those bits differently here; every other stage matches.",
-  "cases": [
-    26,
-    136,
-    437,
-    586
-  ]
-}
