@@ -1,0 +1,37 @@
+# contourist
+
+> contourist traces raster images (PNG, JPEG and the other formats Jimp 0.14 reads) into SVG
+> outlines, as a single traced shape or posterized grey levels. It is a drop-in replacement for
+> the npm package potrace 2.1.8: the same trace() and posterize() functions, Potrace and
+> Posterizer classes, options, constants, callbacks and byte-identical SVG. potrace's own test
+> suite (42 tests) passes unmodified against it. It is an independent implementation; the tracer
+> is Rust compiled to WebAssembly.
+
+Package: @avarok/contourist; npm https://www.npmjs.com/package/@avarok/contourist
+Version: 0.1.0
+License: MIT OR Apache-2.0
+Repository: https://github.com/Avarok-Cybersecurity/contourist
+Website: https://contourist.avarok.net
+Published by: Avarok Cybersecurity (https://github.com/Avarok-Cybersecurity)
+Node: 20 or newer, any platform (JavaScript plus one WebAssembly module, no native build)
+
+## Migrating from potrace
+
+Change the require; nothing else.
+
+    const potrace = require('@avarok/contourist');   // was: require('potrace')
+
+Differences a caller can notice are listed in docs/COMPAT.md: a one-pixel-wide image returns
+instead of running out of memory, and a decode error reaches the callback instead of being thrown
+uncaught. Node 20 or newer is required.
+
+## Speed (Apple M3 Max, Node 22.23.2, median of 5 processes, 6 public-domain images)
+
+- end to end (file bytes in, SVG out): 38.9 vs 85.4 ms per image (2.2x, 1 thread)
+- already-decoded image: 2.5x; posterize with 4 steps: 105 vs 871 ms (8.3x)
+- worker threads, end to end: 2.6x at 4 threads, 3.1x at 16
+
+## Docs
+
+- https://contourist.avarok.net/docs/compat/ — item-by-item compatibility
+- https://contourist.avarok.net/docs/design/ — design, proof plan, benchmark method

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "contourist"
+abstract: >-
+  Bitmap to SVG tracing for Node.js: an independent implementation of the potrace 2.1.8 npm
+  interface (trace(), posterize(), the Potrace and Posterizer classes, their options, constants and
+  callbacks) with byte-identical SVG output, from a tracer written in Rust and compiled to
+  WebAssembly.
+authors:
+  - family-names: "Braun"
+    given-names: "Thomas"
+version: "0.1.0"
+date-released: "2026-12-24"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/Avarok-Cybersecurity/contourist"
+url: "https://contourist.avarok.net"
+keywords:
+  - "potrace"
+  - "bitmap-tracing"
+  - "vectorization"
+  - "svg"
+  - "webassembly"
+  - "rust"
+  - "drop-in-replacement"

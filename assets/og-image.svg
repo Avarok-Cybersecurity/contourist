@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="contourist: a drop-in replacement for potrace 2.1">
+  <title>contourist: a drop-in replacement for potrace 2.1</title>
+  <rect width="1200" height="630" fill="#0c0a18"/>
+  <svg x="80" y="96" width="176" height="176" viewBox="0 0 64 64">
+  <rect x="8" y="44" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <rect x="18" y="44" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <rect x="18" y="34" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <rect x="28" y="34" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <rect x="28" y="24" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <rect x="38" y="24" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <rect x="38" y="14" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
+  <path d="M8 56 C 26 56, 34 8, 56 8" fill="none" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="296" y="215" font-size="108" font-weight="700" fill="#f1eefb">contourist</text>
+    <text x="80" y="362" font-size="44" font-weight="600" fill="#f1eefb">A drop-in replacement for potrace 2.1</text>
+    <text x="80" y="420" font-size="30" fill="#b9b2cf">Bitmap to SVG tracing for JavaScript: same API, same SVG</text>
+    <text x="80" y="470" font-size="30" fill="#b9b2cf">A Rust core in WebAssembly behind the same classes and options</text>
+    <text x="80" y="560" font-size="24" fill="#b9b2cf">MIT OR Apache-2.0 · github.com/Avarok-Cybersecurity/contourist</text>
+  </g>
+</svg>
