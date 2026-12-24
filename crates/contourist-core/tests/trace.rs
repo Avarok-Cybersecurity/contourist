@@ -172,3 +172,18 @@ fn alpha_max_zero_prints_corners_only() {
     let d = trace(&["....", ".##.", ".##.", "...."], &p);
     assert!(d.contains(" L ") && !d.contains(" C "), "{d}");
 }
+
+#[test]
+fn a_level_equal_to_the_threshold_is_foreground() {
+    let at = |levels: [u8; 2], threshold: f64, black_on_white: bool| {
+        let polarity = Polarity {
+            threshold,
+            black_on_white,
+        };
+        path_data(&levels, 2, 1, &params(0.0), polarity, 1.0, 1.0).unwrap()
+    };
+    let left_pixel = at([0, 255], 128.0, true);
+    assert_eq!(at([128, 129], 128.0, true), left_pixel);
+    assert_eq!(at([127, 128], 128.0, false), at([0, 255], 128.0, false));
+    assert_eq!(at([129, 128], 129.0, false), left_pixel);
+}

@@ -28,6 +28,17 @@ test('every corpus image decodes to exactly the pixels Jimp gives', async () => 
   }
 });
 
+test('PNGs of every colour type, depth and interlace decode to Jimp\'s pixels', async () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const png = writePng(seed);
+    const want = (await Jimp.read(png.bytes)).bitmap;
+    const { err, image } = await decodeAsync(png.bytes);
+    assert.equal(err, null);
+    assert.equal(image instanceof Jimp, false, `seed ${seed} took the fast path`);
+    assert.ok(Buffer.compare(Buffer.from(image.bitmap.data), want.data) === 0, `seed ${seed}: colour type ${png.colorType}, depth ${png.depth}`);
+  }
+});
+
 // Inserts a chunk right after IHDR (which ends at byte 33).
 const withChunk = (png, type) => Buffer.concat([png.subarray(0, 33), chunk(type, Buffer.alloc(8)), png.subarray(33)]);
 

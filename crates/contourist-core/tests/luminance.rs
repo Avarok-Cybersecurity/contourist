@@ -17,6 +17,10 @@ fn single_pixel_examples() {
         ([10, 200, 30, 77], 222),
         ([2, 1, 0, 255], 1),
         ([0, 0, 7, 255], 1),
+        // 0.7153 * 72 = 51.5016 and 0.7153 * 216 = 154.5048: one ulp-scale change to the green
+        // weight moves these across a rounding boundary.
+        ([0, 72, 0, 255], 52),
+        ([0, 216, 0, 255], 155),
     ];
     for ([r, g, b, a], want) in cases {
         assert_eq!(luminance(r, g, b, a), want, "rgba {r},{g},{b},{a}");
