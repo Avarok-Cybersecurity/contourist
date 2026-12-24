@@ -1,6 +1,6 @@
 {
   "name": "@avarok/contourist",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bitmap to SVG tracing with the potrace 2.1.8 interface and byte-identical output; the tracer is Rust compiled to WebAssembly.",
   "keywords": [
     "potrace",

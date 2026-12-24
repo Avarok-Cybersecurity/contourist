@@ -100,14 +100,14 @@ dependencies = [
 
 [[package]]
 name = "contourist-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "contourist-decode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "crc32fast",
  "png",
@@ -116,7 +116,7 @@ dependencies = [
 
 [[package]]
 name = "contourist-wasm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "contourist-core",
  "contourist-decode",

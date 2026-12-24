@@ -27,7 +27,7 @@ MIT OR Apache-2.0.
 
 ---
 
-**Status.** Version 0.1.0.
+**Status.** Version 0.1.1.
 
 **What it is.** contourist turns a raster image (PNG, JPEG, BMP, GIF, TIFF, or an already-decoded Jimp image) into an
 SVG of smooth outlines, either a single traced shape or a stack of posterized grey levels. It is a drop-in
@@ -79,7 +79,7 @@ Change the `require`; nothing else:
 + const potrace = require('@avarok/contourist');
 ```
 
-In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "^0.1.0"`. Item-by-item status,
+In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "^0.1.1"`. Item-by-item status,
 including the two behaviours contourist fixes on purpose (a one-pixel-wide image no longer hangs, and a decode
 error reaches your callback instead of being thrown uncaught): [docs/COMPAT.md](docs/COMPAT.md).
 
@@ -169,7 +169,7 @@ memory is bounds-checked. The `color` and `background` options are written into 
 so do not pass them strings from untrusted users ([SECURITY.md](SECURITY.md)).
 
 **Does it run in the browser?** The published package targets Node.js. The core has no Node dependency, so a browser
-build is possible; it is not shipped in 0.1.0.
+build is possible; it is not shipped yet.
 
 ## Contributing and security
 

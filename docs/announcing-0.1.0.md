@@ -45,7 +45,7 @@ Change one `require`. Nothing else has to change:
 + const potrace = require('@avarok/contourist');
 ```
 
-In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "^0.1.0"`. Every
+In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "^0.1.1"`. Every
 export, option, constant, method and error has a row in
 [the compatibility notes](https://contourist.avarok.net/docs/compat/), including the two behaviours
 contourist fixes on purpose: a one-pixel-wide image returns its SVG instead of running out of

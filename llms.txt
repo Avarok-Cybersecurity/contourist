@@ -8,7 +8,7 @@
 > is Rust compiled to WebAssembly.
 
 Package: @avarok/contourist; npm https://www.npmjs.com/package/@avarok/contourist
-Version: 0.1.0
+Version: 0.1.1
 License: MIT OR Apache-2.0
 Repository: https://github.com/Avarok-Cybersecurity/contourist
 Website: https://contourist.avarok.net
