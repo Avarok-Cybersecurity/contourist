@@ -57,7 +57,7 @@
     "bench:fetch": "node bench/fetch.mjs"
   },
   "dependencies": {
-    "jimp": "^0.14.0"
+    "jimp": "^2.3.1"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
