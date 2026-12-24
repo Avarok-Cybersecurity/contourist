@@ -12,11 +12,11 @@ while IFS= read -r file; do
     fail " file=${file}" "${file} has ${lines} lines (limit ${limit})"
   fi
 done < <(git ls-files '*.rs' '*.js' '*.mjs' '*.ts' '*.sh' '*.yml' '*.md' ':!:CHANGELOG.md' ':!:docs/spec/**')
-roots=(crates/contourist-core/src/lib.rs crates/contourist-wasm/src/lib.rs)
+roots=(crates/contourist-core/src/lib.rs crates/contourist-decode/src/lib.rs crates/contourist-wasm/src/lib.rs)
 for root in "${roots[@]}"; do
   grep -q '^#!\[forbid(unsafe_code)\]$' "$root" || fail " file=${root}" "${root} lacks #![forbid(unsafe_code)]"
 done
-if git grep -n unsafe -- 'crates/*.rs' | grep -v -E '^crates/contourist-(core|wasm)/src/lib\.rs:[0-9]+:#!\[forbid\(unsafe_code\)\]$'; then
+if git grep -n unsafe -- 'crates/*.rs' | grep -v -E '^crates/contourist-(core|decode|wasm)/src/lib\.rs:[0-9]+:#!\[forbid\(unsafe_code\)\]$'; then
   fail "" "unsafe (code or lint attribute) appears in crate sources outside the forbid lines"
 fi
 local_paths='/private/t[m]p|/U[s]ers/|/home/[a-z]'

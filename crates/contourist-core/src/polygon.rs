@@ -1,13 +1,10 @@
 //! The optimal polygon of a closed path: the fewest straight segments, then the least
 //! penalty, over the possible segments of the published algorithm.
 
-/// Prefix sums of x, y, xy, x², y² over the path points, relative to the first point.
+/// Prefix sums of x, y, xy, x², y² over the path points, relative to the first point; entry
+/// `k` holds the sums over points `0..k`.
 pub struct Sums {
-    x: Vec<f64>,
-    y: Vec<f64>,
-    xy: Vec<f64>,
-    x2: Vec<f64>,
-    y2: Vec<f64>,
+    prefix: Vec<[f64; 5]>,
 }
 
 #[derive(Clone, Copy)]
@@ -23,41 +20,40 @@ pub struct Moments {
 impl Sums {
     pub fn new(pts: &[(i64, i64)]) -> Self {
         let (x0, y0) = pts[0];
-        let n = pts.len();
-        let mut s = Sums {
-            x: vec![0.0; n + 1],
-            y: vec![0.0; n + 1],
-            xy: vec![0.0; n + 1],
-            x2: vec![0.0; n + 1],
-            y2: vec![0.0; n + 1],
-        };
-        for (k, &(px, py)) in pts.iter().enumerate() {
+        let mut prefix = Vec::with_capacity(pts.len() + 1);
+        let mut acc = [0.0f64; 5];
+        prefix.push(acc);
+        for &(px, py) in pts {
             let (x, y) = ((px - x0) as f64, (py - y0) as f64);
-            s.x[k + 1] = s.x[k] + x;
-            s.y[k + 1] = s.y[k] + y;
-            s.xy[k + 1] = s.xy[k] + x * y;
-            s.x2[k + 1] = s.x2[k] + x * x;
-            s.y2[k + 1] = s.y2[k] + y * y;
+            acc = [
+                acc[0] + x,
+                acc[1] + y,
+                acc[2] + x * y,
+                acc[3] + x * x,
+                acc[4] + y * y,
+            ];
+            prefix.push(acc);
         }
-        s
+        Sums { prefix }
     }
 
     /// Sums over the points `i..=j`, where `j` may run past the end (cyclically, `j < i + n`).
     pub fn range(&self, i: usize, j: usize) -> Moments {
-        let n = self.x.len() - 1;
-        let part = |v: &[f64]| {
-            if j < n {
-                v[j + 1] - v[i]
-            } else {
-                v[j - n + 1] - v[i] + v[n]
-            }
+        let n = self.prefix.len() - 1;
+        let lo = &self.prefix[i];
+        let d: [f64; 5] = if j < n {
+            let hi = &self.prefix[j + 1];
+            core::array::from_fn(|k| hi[k] - lo[k])
+        } else {
+            let (hi, all) = (&self.prefix[j - n + 1], &self.prefix[n]);
+            core::array::from_fn(|k| hi[k] - lo[k] + all[k])
         };
         Moments {
-            x: part(&self.x),
-            y: part(&self.y),
-            xy: part(&self.xy),
-            x2: part(&self.x2),
-            y2: part(&self.y2),
+            x: d[0],
+            y: d[1],
+            xy: d[2],
+            x2: d[3],
+            y2: d[4],
             count: (j + 1 - i) as f64,
         }
     }
@@ -70,7 +66,20 @@ impl Sums {
 /// found for any later start point.
 pub fn longest_straight(pts: &[(i64, i64)]) -> Vec<usize> {
     let n = pts.len();
-    let mut reach: Vec<usize> = (0..n).map(|i| i + straight_from(pts, i)).collect();
+    let dir_bits: Vec<u8> = (0..n)
+        .map(|k| {
+            let (a, b) = (pts[k], pts[(k + 1) % n]);
+            match (b.0 - a.0, b.1 - a.1) {
+                (1, 0) => 1,
+                (0, 1) => 2,
+                (-1, 0) => 4,
+                _ => 8,
+            }
+        })
+        .collect();
+    let mut reach: Vec<usize> = (0..n)
+        .map(|i| i + straight_from(pts, &dir_bits, i))
+        .collect();
     for _ in 0..2 {
         for i in (0..n).rev() {
             let next = if i + 1 == n {
@@ -88,51 +97,59 @@ fn cross(a: (i64, i64), b: (i64, i64)) -> i64 {
     a.0 * b.1 - a.1 * b.0
 }
 
-fn straight_from(pts: &[(i64, i64)], i: usize) -> usize {
+/// `dir_bits[k]` marks the direction of the step from point `k` to the next.
+fn straight_from(pts: &[(i64, i64)], dir_bits: &[u8], i: usize) -> usize {
     let n = pts.len();
     let origin = pts[i];
     let mut dirs = 0u8;
-    let mut lo: Option<(i64, i64)> = None;
-    let mut hi: Option<(i64, i64)> = None;
+    let mut constrained = false;
+    let (mut lo, mut hi) = ((0, 0), (0, 0));
     let mut best = 0;
+    let mut at = i;
     for len in 1..n {
-        let prev = pts[(i + len - 1) % n];
-        let cur_pt = pts[(i + len) % n];
-        let (dx, dy) = (cur_pt.0 - prev.0, cur_pt.1 - prev.1);
-        dirs |= match (dx, dy) {
-            (1, 0) => 1,
-            (0, 1) => 2,
-            (-1, 0) => 4,
-            _ => 8,
-        };
+        dirs |= dir_bits[at];
+        at = if at + 1 == n { 0 } else { at + 1 };
         if dirs == 15 {
             break;
         }
-        let cur = (cur_pt.0 - origin.0, cur_pt.1 - origin.1);
-        if lo.is_some_and(|c| cross(c, cur) < 0) || hi.is_some_and(|c| cross(c, cur) > 0) {
+        let cur = (pts[at].0 - origin.0, pts[at].1 - origin.1);
+        if constrained && (cross(lo, cur) < 0 || cross(hi, cur) > 0) {
             break;
         }
         best = len;
         if cur.0.abs() <= 1 && cur.1.abs() <= 1 {
             continue;
         }
-        let corners = [(-1, -1), (1, -1), (1, 1), (-1, 1)].map(|(a, b)| (cur.0 + a, cur.1 + b));
-        let cw = *corners
-            .iter()
-            .find(|&&t| corners.iter().all(|&c| cross(t, c) >= 0))
-            .unwrap_or(&cur);
-        let ccw = *corners
-            .iter()
-            .find(|&&t| corners.iter().all(|&c| cross(t, c) <= 0))
-            .unwrap_or(&cur);
-        if lo.is_none_or(|c| cross(c, cw) >= 0) {
-            lo = Some(cw);
+        let (cw, ccw) = extreme_corners(cur);
+        if !constrained {
+            (lo, hi, constrained) = (cw, ccw, true);
+            continue;
         }
-        if hi.is_none_or(|c| cross(c, ccw) <= 0) {
-            hi = Some(ccw);
+        if cross(lo, cw) >= 0 {
+            lo = cw;
+        }
+        if cross(hi, ccw) <= 0 {
+            hi = ccw;
         }
     }
     best
+}
+
+/// The corners of the 2x2 square centred on `p` that lie furthest clockwise and furthest
+/// counter-clockwise as seen from the origin, which is outside the square. Of two corners in
+/// line with the origin, the one first in the order (-1,-1), (1,-1), (1,1), (-1,1) is taken.
+fn extreme_corners(p: (i64, i64)) -> ((i64, i64), (i64, i64)) {
+    let corners = [(-1, -1), (1, -1), (1, 1), (-1, 1)].map(|(a, b)| (p.0 + a, p.1 + b));
+    let (mut cw, mut ccw) = (corners[0], corners[0]);
+    for &c in &corners[1..] {
+        if cross(cw, c) < 0 {
+            cw = c;
+        }
+        if cross(ccw, c) > 0 {
+            ccw = c;
+        }
+    }
+    (cw, ccw)
 }
 
 /// Penalty of the segment from point `i` to point `j` (unrolled, `i < j <= n`): the segment's
@@ -166,28 +183,33 @@ pub fn best_polygon(pts: &[(i64, i64)], sums: &Sums) -> Vec<usize> {
             i + (before.saturating_sub(2)).min(n - 3).max(1)
         })
         .collect();
-    let mut count = vec![usize::MAX; n + 1];
+    // count[j], the fewest segments reaching point j, never decreases with j: a start that
+    // reaches j + 1 also reaches j. So the starts with the fewest segments are a contiguous
+    // run at the bottom of those reaching j, and that bottom only moves up as j grows.
+    let mut count = vec![0usize; n + 1];
     let mut pen = vec![0.0f64; n + 1];
     let mut prev = vec![0usize; n + 1];
-    count[0] = 0;
+    let mut first = 0;
     for j in 1..=n {
-        // `reach` is non-decreasing, so the starts reaching `j` are the run just below it;
-        // scanning them downwards, a tie keeps the later start.
-        for i in (0..j).rev() {
-            if reach[i] < j {
-                break;
-            }
-            if count[i] == usize::MAX {
-                continue;
-            }
-            let c = count[i] + 1;
+        while reach[first] < j {
+            first += 1;
+        }
+        let fewest = count[first];
+        count[j] = fewest + 1;
+        let mut last = first;
+        while last + 1 < j && count[last + 1] == fewest {
+            last += 1;
+        }
+        // Scanning downwards, a tie in penalty keeps the later start.
+        let mut best = f64::NAN;
+        for i in (first..=last).rev() {
             let p = pen[i] + penalty(pts, sums, i, j);
-            if c < count[j] || (c == count[j] && p < pen[j]) {
-                count[j] = c;
-                pen[j] = p;
+            if i == last || p < best {
+                best = p;
                 prev[j] = i;
             }
         }
+        pen[j] = best;
     }
     let mut poly = Vec::new();
     let mut j = n;

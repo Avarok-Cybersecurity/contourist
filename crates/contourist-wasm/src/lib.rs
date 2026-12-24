@@ -93,3 +93,40 @@ pub fn path_data(
     contourist_core::path_data(levels, w as usize, h as usize, &params, polarity, sx, sy)
         .map_err(|_| JsError::new("contourist: a traced path did not close"))
 }
+
+/// An image decoded by the fast path.
+#[wasm_bindgen]
+pub struct DecodedImage {
+    width: u32,
+    height: u32,
+    data: Vec<u8>,
+}
+
+#[wasm_bindgen]
+impl DecodedImage {
+    #[wasm_bindgen(getter)]
+    pub fn width(&self) -> u32 {
+        self.width
+    }
+
+    #[wasm_bindgen(getter)]
+    pub fn height(&self) -> u32 {
+        self.height
+    }
+
+    /// The RGBA bytes, moved out of the image.
+    pub fn take_data(&mut self) -> Vec<u8> {
+        std::mem::take(&mut self.data)
+    }
+}
+
+/// Decodes a PNG with exactly Jimp 0.14's pixels, or returns `undefined` when the file is
+/// not one the fast path is verified on.
+#[wasm_bindgen]
+pub fn decode_png(bytes: &[u8]) -> Option<DecodedImage> {
+    contourist_decode::decode_png(bytes).map(|img| DecodedImage {
+        width: img.width,
+        height: img.height,
+        data: img.data,
+    })
+}

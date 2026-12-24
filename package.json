@@ -47,10 +47,13 @@
     "test": "node --test --test-concurrency=4 test/*.test.js",
     "test:golden": "node --test test/golden.test.js",
     "differential": "node compat/differential/run.mjs",
-    "upstream-suite": "sh compat/run-upstream-suite.sh",
-    "bench": "node bench/run.mjs",
+    "upstream-suite": "bash compat/run-upstream-suite.sh --expect 42",
+    "bench": "node bench/fetch.mjs && node bench/run.mjs",
     "bench:charts": "node scripts/bench-charts.mjs",
-    "check:types": "node scripts/gen-types.mjs --check && tsc --noEmit --strict --types node test/types-usage.ts"
+    "check:types": "node scripts/gen-types.mjs --check && tsc --noEmit --strict --types node test/types-usage.ts",
+    "decode-differential": "node compat/decode/run.mjs",
+    "oracle:install": "npm ci --prefix compat/oracle",
+    "bench:fetch": "node bench/fetch.mjs"
   },
   "dependencies": {
     "jimp": "^0.14.0"

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/contourist-core", "crates/contourist-wasm"]
+members = ["crates/contourist-core", "crates/contourist-decode", "crates/contourist-wasm"]
 
 [workspace.package]
 version = "0.1.0"

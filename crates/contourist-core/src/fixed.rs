@@ -21,7 +21,36 @@ pub fn push_fixed3(out: &mut String, x: f64) {
         return;
     }
     let n = thousandths(v);
-    let _ = write!(out, "{}.{:03}", n / 1000, n % 1000);
+    match u64::try_from(n) {
+        Ok(n) => {
+            push_u64(out, n / 1000);
+            let f = n % 1000;
+            out.push('.');
+            out.push(char::from(b'0' + (f / 100) as u8));
+            out.push(char::from(b'0' + (f / 10 % 10) as u8));
+            out.push(char::from(b'0' + (f % 10) as u8));
+        }
+        Err(_) => {
+            let _ = write!(out, "{}.{:03}", n / 1000, n % 1000);
+        }
+    }
+}
+
+/// Appends the decimal digits of `n`.
+fn push_u64(out: &mut String, mut n: u64) {
+    let mut digits = [0u8; 20];
+    let mut at = digits.len();
+    loop {
+        at -= 1;
+        digits[at] = b'0' + (n % 10) as u8;
+        n /= 10;
+        if n == 0 {
+            break;
+        }
+    }
+    for &d in &digits[at..] {
+        out.push(char::from(d));
+    }
 }
 
 /// Appends a path coordinate: `x.toFixed(3)` with a trailing `.000` removed.

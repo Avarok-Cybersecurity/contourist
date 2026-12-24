@@ -22,8 +22,18 @@ function pathData(bitmap, params, threshold, sx, sy) {
     Number(sx), Number(sy));
 }
 
+/** `{ bitmap: { width, height, data } }` for a file the fast decoder accepts, else undefined. */
+function decodeFast(bytes) {
+  const image = wasm.decode_png(bytes);
+  if (image === undefined) return undefined;
+  const bitmap = { width: image.width, height: image.height, data: Buffer.from(image.take_data().buffer) };
+  image.free();
+  return { bitmap };
+}
+
 module.exports = {
   pathData,
+  decodeFast,
   luminanceOfRgba: (rgba) => wasm.luminance_of_rgba(rgba),
   histogramOf: (levels) => wasm.histogram_of(levels),
   autoThreshold: (counts, total) => wasm.auto_threshold(counts, total),

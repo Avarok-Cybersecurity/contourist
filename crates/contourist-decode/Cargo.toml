@@ -1,0 +1,22 @@
+[package]
+name = "contourist-decode"
+description = "Image decoding for contourist: PNG and JPEG to RGBA with the same pixels as Jimp 0.14. Pure Rust, no I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+crc32fast = "1"
+png = { version = "0.18", default-features = false }
+
+[dev-dependencies]
+png = "0.18"
+proptest = "1.11"
+
+[lints]
+workspace = true

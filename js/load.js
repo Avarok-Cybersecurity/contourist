@@ -1,18 +1,24 @@
 'use strict';
 // Turns any accepted input into an RGBA bitmap. A Jimp instance is used synchronously, as is;
-// everything else goes through Jimp.read and completes later. Decode failures are passed on.
+// everything else completes later. PNG files the WebAssembly decoder is verified on, and JPEG
+// files Jimp would not rotate, skip Jimp's wrapper; any other input, and any file the fast path
+// declines, goes through Jimp.read. Decode failures are passed on.
+const fs = require('node:fs');
 const Jimp = require('jimp');
+const engine = require('./engine');
+const { decodeJpeg } = require('./jimp-decoders');
+
+const isPng = (b) => b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+const isJpeg = (b) => b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+
+// The same test Jimp applies before reading a string as a file path.
+const URL_PATTERN = /^(http|ftp)s?:\/\/./;
 
 function isJimp(input) {
   return input instanceof Jimp;
 }
 
-/** Calls `done(err, image)` once: now for a Jimp instance, later for anything else. */
-function decode(input, done) {
-  if (isJimp(input)) {
-    done(null, input);
-    return;
-  }
+function viaJimp(input, done) {
   let pending;
   try {
     pending = Jimp.read(input);
@@ -25,6 +31,27 @@ function decode(input, done) {
     (image) => queueMicrotask(() => done(null, image)),
     (err) => queueMicrotask(() => done(err instanceof Error ? err : new Error(String(err)))),
   );
+}
+
+function fromBytes(bytes, original, done) {
+  let image;
+  if (isPng(bytes)) image = engine.decodeFast(bytes);
+  else if (isJpeg(bytes)) image = decodeJpeg(bytes);
+  if (image === undefined) viaJimp(original, done);
+  else queueMicrotask(() => done(null, image));
+}
+
+/** Calls `done(err, image)` once: now for a Jimp instance, later for anything else. */
+function decode(input, done) {
+  if (isJimp(input)) {
+    done(null, input);
+  } else if (Buffer.isBuffer(input)) {
+    fromBytes(input, input, done);
+  } else if (typeof input === 'string' && !URL_PATTERN.test(input)) {
+    fs.readFile(input, (err, bytes) => (err ? done(err) : fromBytes(bytes, input, done)));
+  } else {
+    viaJimp(input, done);
+  }
 }
 
 module.exports = { decode, isJimp };
