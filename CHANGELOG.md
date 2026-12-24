@@ -6,6 +6,13 @@ All notable changes to contourist are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+### Fixed
+
+- The release workflow creates the pack directory before `npm pack`; 0.1.0's release run stopped
+  there, so 0.1.0 was never published to npm. The library is unchanged from 0.1.0.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
@@ -27,5 +34,6 @@ All notable changes to contourist are recorded here. The format follows
 - URL inputs are fetched with Node's `fetch` rather than through Jimp's URL loader, so request
   headers do not follow a redirect to another origin.
 
-[Unreleased]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Avarok-Cybersecurity/contourist/releases/tag/v0.1.0
