@@ -35,7 +35,8 @@
     "js/wasm/contourist_wasm_bg.wasm",
     "LICENSE-MIT",
     "LICENSE-APACHE",
-    "NOTICE"
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "engines": {
     "node": ">=20"
