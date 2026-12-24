@@ -35,7 +35,10 @@ code; the WebAssembly module receives one RGBA buffer per call; image decoding i
 
 **Out of scope:**
 
-- Vulnerabilities in Jimp or its decoders; report those upstream (we will update the dependency).
+- Vulnerabilities in Jimp or its decoders; report those upstream. Jimp stays on 0.14, the version
+  potrace uses, because identical pixels are part of the interface. URL inputs are fetched by
+  contourist with Node's `fetch`, so Jimp 0.14's URL loader and its phin dependency are never called
+  (phin GHSA-x565-32qp-m3vf: headers resent after a redirect).
 - Behaviour that matches potrace 2.1.8 and is documented in `docs/COMPAT.md`.
 - The `color` and `background` option strings are written into the SVG unchanged, as potrace does.
   Applications must not pass untrusted strings there.
