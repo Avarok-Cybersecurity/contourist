@@ -10,20 +10,20 @@
 <line x1="790.0" y1="64" x2="790.0" y2="236" stroke="#2e2a3b"/>
 <text x="790.0" y="252" font-size="11" text-anchor="middle" fill="#b9b2cf">100/s</text>
 <text x="160" y="91" font-size="13" text-anchor="end" fill="#f1eefb">end to end</text>
-<rect x="170" y="70" width="435.1" height="14" rx="2" fill="#2dd4bf"/>
-<text x="611.1" y="81" font-size="11" fill="#b9b2cf">25.3/s</text>
-<rect x="170" y="87" width="333.5" height="14" rx="2" fill="#6b7280"/>
-<text x="509.5" y="98" font-size="11" fill="#b9b2cf">11.9/s</text>
+<rect x="170" y="70" width="437.2" height="14" rx="2" fill="#2dd4bf"/>
+<text x="613.2" y="81" font-size="11" fill="#b9b2cf">25.7/s</text>
+<rect x="170" y="87" width="331.3" height="14" rx="2" fill="#6b7280"/>
+<text x="507.3" y="98" font-size="11" fill="#b9b2cf">11.7/s</text>
 <text x="160" y="143" font-size="13" text-anchor="end" fill="#f1eefb">decoded input</text>
-<rect x="170" y="122" width="507.7" height="14" rx="2" fill="#2dd4bf"/>
-<text x="683.7" y="133" font-size="11" fill="#b9b2cf">43.4/s</text>
-<rect x="170" y="139" width="392.0" height="14" rx="2" fill="#6b7280"/>
-<text x="568.0" y="150" font-size="11" fill="#b9b2cf">18.4/s</text>
+<rect x="170" y="122" width="506.7" height="14" rx="2" fill="#2dd4bf"/>
+<text x="682.7" y="133" font-size="11" fill="#b9b2cf">43.1/s</text>
+<rect x="170" y="139" width="381.9" height="14" rx="2" fill="#6b7280"/>
+<text x="557.9" y="150" font-size="11" fill="#b9b2cf">17.1/s</text>
 <text x="160" y="195" font-size="13" text-anchor="end" fill="#f1eefb">posterize, 4 steps</text>
-<rect x="170" y="174" width="304.1" height="14" rx="2" fill="#2dd4bf"/>
-<text x="480.1" y="185" font-size="11" fill="#b9b2cf">9.57/s</text>
-<rect x="170" y="191" width="19.2" height="14" rx="2" fill="#6b7280"/>
-<text x="195.2" y="202" font-size="11" fill="#b9b2cf">1.15/s</text>
+<rect x="170" y="174" width="303.4" height="14" rx="2" fill="#2dd4bf"/>
+<text x="479.4" y="185" font-size="11" fill="#b9b2cf">9.52/s</text>
+<rect x="170" y="191" width="18.6" height="14" rx="2" fill="#6b7280"/>
+<text x="194.6" y="202" font-size="11" fill="#b9b2cf">1.15/s</text>
 <rect x="170" y="262" width="10" height="10" rx="2" fill="#2dd4bf"/>
 <text x="184" y="271" font-size="11" fill="#f1eefb">contourist 0.1.0</text>
 <rect x="340" y="262" width="10" height="10" rx="2" fill="#6b7280"/>
