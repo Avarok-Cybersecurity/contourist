@@ -1,0 +1,9 @@
+# Private working record, kept out of the repository.
+/REFRESH*.md
+**/target
+/target
+node_modules/
+site/dist
+site/node_modules
+.DS_Store
+*.wasm.map
