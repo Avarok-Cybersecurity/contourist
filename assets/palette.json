@@ -1,8 +1,8 @@
 {
   "name": "contourist",
-  "accent": { "light": "#b43c0a", "dark": "#fb923c" },
+  "accent": { "light": "#806000", "dark": "#f0e68c" },
   "mark": {
-    "light": { "ink": "#6E59A5", "dye": "#b43c0a" },
-    "dark": { "ink": "#9B87F5", "dye": "#fb923c" }
+    "light": { "ink": "#6E59A5", "dye": "#806000" },
+    "dark": { "ink": "#9B87F5", "dye": "#f0e68c" }
   }
 }

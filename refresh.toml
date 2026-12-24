@@ -15,8 +15,8 @@ programmingLanguage = ["JavaScript", "Rust", "WebAssembly"]
 applicationSubCategory = "Node.js library"
 
 [accent]
-light = "#b43c0a"
-dark = "#fb923c"
+light = "#806000"
+dark = "#f0e68c"
 
 [hero]
 headline = "A drop-in for {replaces.name}. Traces {stat1} faster, with the same SVG."

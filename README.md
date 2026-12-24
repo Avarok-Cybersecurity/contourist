@@ -13,12 +13,12 @@ The same `trace()` and `posterize()` functions, `Potrace` and `Posterizer` class
 SVG output as potrace 2.1.8, byte for byte. potrace's own test suite passes unmodified against contourist.
 MIT OR Apache-2.0.
 
-[![npm](https://img.shields.io/npm/v/@avarok/contourist?style=flat-square&color=b43c0a)](https://www.npmjs.com/package/@avarok/contourist)
+[![npm](https://img.shields.io/npm/v/@avarok/contourist?style=flat-square&color=806000)](https://www.npmjs.com/package/@avarok/contourist)
 [![CI](https://img.shields.io/github/actions/workflow/status/Avarok-Cybersecurity/contourist/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/Avarok-Cybersecurity/contourist/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square)](#license)
 [![node](https://img.shields.io/badge/node->=20-339933?style=flat-square)](#compatibility)
-[![drop-in](https://img.shields.io/badge/potrace%202.1.8-suite%20passing-b43c0a?style=flat-square)](docs/COMPAT.md)
-[![speed](https://img.shields.io/badge/2.2%C3%97%20faster%20than-potrace-b43c0a?style=flat-square)](#benchmarks)
+[![drop-in](https://img.shields.io/badge/potrace%202.1.8-suite%20passing-806000?style=flat-square)](docs/COMPAT.md)
+[![speed](https://img.shields.io/badge/2.2%C3%97%20faster%20than-potrace-806000?style=flat-square)](#benchmarks)
 
 [Quick start](#quick-start) · [Migrating from potrace](#migrating-from-potrace) · [Benchmarks](#benchmarks) ·
 [Limits](#what-this-does-not-prove) · [FAQ](#questions-people-ask) · Website: [contourist.avarok.net](https://contourist.avarok.net)
@@ -54,7 +54,7 @@ npm install @avarok/contourist
 const potrace = require('@avarok/contourist');
 const fs = require('node:fs');
 
-potrace.trace('logo.png', { threshold: 128, color: '#b43c0a' }, (err, svg) => {
+potrace.trace('logo.png', { threshold: 128, color: '#806000' }, (err, svg) => {
   if (err) throw err;
   fs.writeFileSync('logo.svg', svg);
 });
