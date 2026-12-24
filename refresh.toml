@@ -32,7 +32,7 @@ migration = [
 
 [[stats]]
 label = "faster end to end vs potrace"
-sub = "{ours} vs {theirs} ms per image · PNG in, SVG out · 1 thread"
+sub = "{ours} vs {theirs} ms per image · image file in, SVG out · 1 thread"
 from = { file = "bench/results/2026-12-24-apple-m3-max.jsonl", key = "contender", where = { workload = "e2e", threads = 1 }, metric = "msPerImage", ours = "contourist", theirs = "potrace", better = "lower" }
 
 [[stats]]
