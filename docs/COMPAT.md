@@ -110,6 +110,7 @@ a test of the same name in `test/compat-defects.test.js` or the Rust tests.
 | Inputs: path, URL, Buffer, ArrayBuffer, Jimp instance | same (Jimp 0.14 decodes them) |
 | Pixels of decoded images | same: PNGs take a WebAssembly decoder that is checked against Jimp, JPEGs take the jpeg-js copy Jimp loads, and anything else, or anything those decline, goes through `Jimp.read` |
 | A Jimp instance from a different copy of Jimp | rejected, as by potrace (`instanceof` fails) |
+| URL inputs (an `http(s)://` string, or `{ url, headers }`) | **differs**: fetched with Node's `fetch` instead of through Jimp and phin. The SVG is the same, and a body that is not an image fails at decoding as before; but request headers no longer follow a redirect to another origin (potrace resends them, GHSA-x565-32qp-m3vf), and a network failure's error message is fetch's. Tests: `test/url-inputs.test.js` |
 
 ## Output
 

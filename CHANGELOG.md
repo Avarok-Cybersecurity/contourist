@@ -24,6 +24,8 @@ All notable changes to contourist are recorded here. The format follows
 - A one-pixel-wide image returns its SVG instead of running out of memory.
 - An image that cannot be decoded is reported to the callback instead of being thrown as an
   uncaught exception.
+- URL inputs are fetched with Node's `fetch` rather than through Jimp's URL loader, so request
+  headers do not follow a redirect to another origin.
 
 [Unreleased]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/Avarok-Cybersecurity/contourist/releases/tag/v0.1.0

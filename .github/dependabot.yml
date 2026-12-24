@@ -9,6 +9,10 @@ updates:
       prefix: "chore(deps)"
     labels:
       - "dependencies"
+    ignore:
+      # The crate pins the exact version, which must equal the CLI pinned in ci.yml and release.yml;
+      # all three move together, by hand.
+      - dependency-name: "wasm-bindgen"
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -19,6 +23,19 @@ updates:
       prefix: "chore(deps)"
     labels:
       - "dependencies"
+    ignore:
+      # Jimp 0.14 is the decoder potrace 2.1.8 uses; identical pixels are part of the interface.
+      - dependency-name: "jimp"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: "npm"
+    directory: "/compat/oracle"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      # The reference implementation the differential test compares against, pinned on purpose.
+      - dependency-name: "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
