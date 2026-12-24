@@ -19,8 +19,8 @@ done
 if git grep -n unsafe -- 'crates/*.rs' | grep -v -E '^crates/contourist-(core|wasm)/src/lib\.rs:[0-9]+:#!\[forbid\(unsafe_code\)\]$'; then
   fail "" "unsafe (code or lint attribute) appears in crate sources outside the forbid lines"
 fi
-local_paths='/private/tmp|/Users/|/home/[a-z]'
-if git grep -n -I -E "$local_paths" -- ':!:scripts/guards.sh'; then
+local_paths='/private/t[m]p|/U[s]ers/|/home/[a-z]'
+if git grep -n -I -E "$local_paths"; then
   fail "" "a committed file contains a local machine path"
 fi
 [ "$offenders" -eq 0 ] || { echo "${offenders} guard failure(s)"; exit 1; }
