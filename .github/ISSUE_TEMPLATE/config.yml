@@ -1,0 +1,7 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Avarok-Cybersecurity/contourist/security/advisories/new
+    about: >-
+      Memory unsafety, a crash or hang on an untrusted image, or super-linear time for its size.
+      Please report these privately. See SECURITY.md.
