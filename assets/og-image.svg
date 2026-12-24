@@ -9,7 +9,7 @@
   <rect x="28" y="24" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
   <rect x="38" y="24" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
   <rect x="38" y="14" width="8" height="8" rx="1.5" fill="#9B87F5" opacity="0.85"/>
-  <path d="M8 56 C 26 56, 34 8, 56 8" fill="none" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M8 56 C 26 56, 34 8, 56 8" fill="none" stroke="#f0e68c" stroke-width="6" stroke-linecap="round"/>
   </svg>
   <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="296" y="215" font-size="108" font-weight="700" fill="#f1eefb">contourist</text>

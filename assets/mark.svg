@@ -7,5 +7,5 @@
   <rect x="28" y="24" width="8" height="8" rx="1.5" fill="#6E59A5" opacity="0.85"/>
   <rect x="38" y="24" width="8" height="8" rx="1.5" fill="#6E59A5" opacity="0.85"/>
   <rect x="38" y="14" width="8" height="8" rx="1.5" fill="#6E59A5" opacity="0.85"/>
-  <path d="M8 56 C 26 56, 34 8, 56 8" fill="none" stroke="#b43c0a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M8 56 C 26 56, 34 8, 56 8" fill="none" stroke="#806000" stroke-width="6" stroke-linecap="round"/>
 </svg>
