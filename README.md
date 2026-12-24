@@ -94,13 +94,13 @@ fetched by URL and checked by SHA-256 ([bench/inputs.json](bench/inputs.json)). 
 Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, Node 22.23.2. Each cell is the median of 5 fresh processes; each process warms up with one pass over the 6 inputs on every thread, then times one more pass. Highest 1-minute load during the run: 7.96. Images/s counts the images finished by all threads together; ms/image is wall time per image in one thread. A ratio is contourist's images/s divided by the other library's (above 1× means contourist is faster). Both libraries printed identical SVG for every input before anything was timed. Raw data: [`bench/results/2026-12-24-apple-m3-max.jsonl`](bench/results/2026-12-24-apple-m3-max.jsonl).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bench/charts/bench-single-dark.svg">
-  <img src="bench/charts/bench-single.svg" alt="one-thread workloads: images per second, as in the table below" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bench-single-dark.svg">
+  <img src="assets/bench-single.svg" alt="one-thread workloads: images per second, as in the table below" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bench/charts/bench-threads-dark.svg">
-  <img src="bench/charts/bench-threads.svg" alt="end to end at 1, 4, 16 threads: images per second, as in the table below" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bench-threads-dark.svg">
+  <img src="assets/bench-threads.svg" alt="end to end at 1, 4, 16 threads: images per second, as in the table below" width="100%">
 </picture>
 
 | workload | threads | contourist 0.1.0 images/s | ms/image | potrace 2.1.8 images/s | ms/image | contourist × |

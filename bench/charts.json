@@ -7,7 +7,7 @@
     "README.md",
     "docs/design/05-bench.md"
   ],
-  "chartDir": "bench/charts",
+  "chartDir": "assets",
   "imageCount": 6,
   "singleThread": [
     "e2e",

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Renders the benchmark charts (bench/charts/bench-single[-dark].svg and
-// bench/charts/bench-threads[-dark].svg) and the table between the bench markers of every doc
+// Renders the benchmark charts (<chartDir>/bench-single[-dark].svg and
+// <chartDir>/bench-threads[-dark].svg) and the table between the bench markers of every doc
 // in bench/charts.json, from the bench/results/*.jsonl files it lists. Every published number
 // comes from here. Contender labels carry the version each library reported while measured.
 // Usage: node scripts/bench-charts.mjs --write | --check   (--check fails on any stale output)
