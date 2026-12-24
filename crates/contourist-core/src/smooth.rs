@@ -30,7 +30,8 @@ pub fn smooth(v: &[Pt], alpha_max: f64) -> Vec<Segment> {
         .map(|i| {
             let prev = v[(i + m - 1) % m];
             let next = v[(i + 1) % m];
-            let end = lerp(0.5, v[i], next);
+            // Measured from the next vertex back: the other orders round differently.
+            let end = lerp(0.5, next, v[i]);
             let denom = (next.0 - prev.0).abs() + (next.1 - prev.1).abs();
             let alpha = if denom != 0.0 {
                 let dd = (dpara(prev, v[i], next) / denom).abs();

@@ -1,5 +1,6 @@
 'use strict';
-// The five defects the spec records. Three are kept for compatibility; two are fixed. Each has
+// Defects of potrace 2.1.8: five the spec records and one the upstream suite relies on. Four
+// are kept for compatibility; two are fixed. Each has
 // a row in docs/COMPAT.md under the same name.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -25,6 +26,19 @@ test('kept: the Posterizer ignores width and height', () => {
   const p = new Posterizer({ width: 99, height: 10 });
   p.loadImage(image(['....', '.##.', '.##.', '....']), () => {});
   assert.match(p.getSVG(), /width="4" height="4" viewBox="0 0 4 4"/);
+});
+
+test('kept: a second image keeps the first image\'s paths until a tracing parameter changes', () => {
+  const p = new Potrace();
+  p.loadImage(image(['....', '.##.', '.##.', '....']), () => {});
+  const first = p.getPathTag();
+  p.loadImage(image(['...', '...', '...', '...', '...']), () => {});
+  assert.equal(p.getPathTag(), first);
+  assert.match(p.getSVG(), /width="3" height="5"/);
+  p.setParameters({ color: 'red' });
+  assert.match(p.getPathTag(), /d="M 1 2 /);
+  p.setParameters({ turdSize: 3 });
+  assert.match(p.getPathTag(), /d=""/);
 });
 
 test('fixed: a width-1 image with foreground below the first row finishes', () => {

@@ -4,7 +4,7 @@ const engine = require('./engine');
 const Bitmap = require('./bitmap');
 const svg = require('./svg');
 const { decode } = require('./load');
-const { TURN_POLICIES, POTRACE_CONSTANTS, POTRACE_OPTIONS, ERRORS, potraceDefaults } = require('./options');
+const { TURN_POLICIES, POTRACE_CONSTANTS, POTRACE_OPTIONS, FILL_ONLY_OPTIONS, ERRORS, potraceDefaults } = require('./options');
 
 function Potrace(options) {
   if (!(this instanceof Potrace)) throw new TypeError('this.setParameters is not a function');
@@ -26,14 +26,24 @@ function effectiveThreshold(potrace) {
   return engine.autoThreshold(histogram._counts(), histogram.pixels);
 }
 
+// What each instance last traced. potrace keeps its paths until a tracing parameter changes,
+// even across a new loadImage, so a render traces this snapshot, not the current image.
+const traced = new WeakMap();
+
 function render(potrace, sx, sy) {
-  const d = engine.pathData(potrace._luminanceData, potrace._params, effectiveThreshold(potrace), sx, sy);
-  potrace._processed = true;
-  return d;
+  if (!potrace._processed || !traced.has(potrace)) {
+    potrace._bmToPathlist();
+    potrace._processPath();
+    potrace._processed = true;
+    traced.set(potrace, { bitmap: potrace._luminanceData, threshold: effectiveThreshold(potrace) });
+  }
+  const { bitmap, threshold } = traced.get(potrace);
+  return engine.pathData(bitmap, potrace._params, threshold, sx, sy);
 }
 
 Potrace.prototype = {
-  // Tracing runs in the core on every render, so there is no intermediate path list to build.
+  // The core traces on every render, so these two only mark the first render since the image
+  // or the parameters changed, when potrace would build its path list.
   _bmToPathlist() {
     this._processed = true;
   },
@@ -58,7 +68,6 @@ Potrace.prototype = {
     bitmap.data.set(engine.luminanceOfRgba(data.subarray(0, bitmap.size * 4)));
     this._luminanceData = bitmap;
     this._imageLoaded = true;
-    this._processed = false;
   },
   loadImage(target, callback) {
     const id = {};
@@ -80,9 +89,10 @@ Potrace.prototype = {
   setParameters(newParams) {
     this._validateParameters(newParams);
     for (const [key] of POTRACE_OPTIONS) {
-      if (newParams.hasOwnProperty(key)) this._params[key] = newParams[key];
+      if (!newParams.hasOwnProperty(key)) continue;
+      if (this._params[key] !== newParams[key] && FILL_ONLY_OPTIONS.indexOf(key) === -1) this._processed = false;
+      this._params[key] = newParams[key];
     }
-    this._processed = false;
   },
   getPathTag(fillColor, scale) {
     if (!this._imageLoaded) throw new Error(ERRORS.notLoaded);

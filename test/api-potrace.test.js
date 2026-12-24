@@ -101,3 +101,26 @@ test('null and undefined thresholds compare like JavaScript', () => {
   assert.equal(at(null), at(0));
   assert.equal(at(undefined), at(255));
 });
+
+test('the path list is built on the first render after a load or a parameter change', () => {
+  const p = new Potrace();
+  const calls = [];
+  p._bmToPathlist = function () { calls.push('bm'); Potrace.prototype._bmToPathlist.call(this); };
+  p._processPath = function () { calls.push('path'); Potrace.prototype._processPath.call(this); };
+  p.loadImage(image(SQUARE), () => {});
+  assert.deepEqual(calls, []);
+  p.getSVG();
+  p.getPathTag();
+  assert.deepEqual(calls, ['bm', 'path']);
+  p.setParameters({ color: 'red', background: 'blue', turdSize: 2 });
+  p.getSVG();
+  assert.deepEqual(calls, ['bm', 'path'], 'fill-only and unchanged values keep the paths');
+  p.setParameters({ width: 8 });
+  p.getSymbol('s');
+  assert.deepEqual(calls, ['bm', 'path', 'bm', 'path']);
+  p._processPath = () => calls.push('stub');
+  p.setParameters({ turdSize: 0 });
+  p.getSVG();
+  p.getSVG();
+  assert.deepEqual(calls.slice(4), ['bm', 'stub'], 'a render marks the paths built even when the hook does not');
+});

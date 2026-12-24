@@ -41,6 +41,9 @@ const POTRACE_OPTIONS = [
   ['height', null, 'number | null', 'Output height; y coordinates are scaled to it.'],
 ];
 
+// Changing these alters only the printed fill, so the traced paths stay valid.
+const FILL_ONLY_OPTIONS = ['color', 'background'];
+
 const POSTERIZER_OPTIONS = [
   ['threshold', -1, 'number', 'Threshold of the widest layer, or -1 (THRESHOLD_AUTO).'],
   ['blackOnWhite', true, 'boolean', 'Layers of dark pixels (true) or light pixels (false).'],
@@ -72,6 +75,7 @@ module.exports = {
   POTRACE_CONSTANTS,
   POSTERIZER_CONSTANTS,
   POTRACE_OPTIONS,
+  FILL_ONLY_OPTIONS,
   POSTERIZER_OPTIONS,
   ERRORS,
   potraceDefaults: () => defaults(POTRACE_OPTIONS),

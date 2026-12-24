@@ -7,9 +7,12 @@ function ordered(values, blackOnWhite) {
 
 function equal(threshold, steps, blackOnWhite) {
   const step = (blackOnWhite ? threshold : 255 - threshold) / steps;
-  const out = [threshold];
-  for (let k = steps - 1; k >= 1; k--) out.push(blackOnWhite ? step * k : threshold + step * k);
-  return ordered(out.filter((v) => (blackOnWhite ? v > 0 : v < 255)), blackOnWhite);
+  const out = [];
+  for (let k = steps; k >= 1; k--) {
+    if (blackOnWhite) out.push(step * k);
+    else out.push(k === steps ? threshold : 255 - step * k);
+  }
+  return ordered(out, blackOnWhite);
 }
 
 function fromArray(steps, threshold, blackOnWhite) {
@@ -47,8 +50,8 @@ function intensity(colour, i, lo, hi, blackOnWhite) {
     const mirror = (x) => (blackOnWhite ? 255 - x : x);
     const ma = blackOnWhite ? 255 - hi : lo;
     const mb = blackOnWhite ? 255 - lo : hi;
-    const lim = ma + (mb - ma) * 0.1;
-    if (mirror(c) < lim) c = mirror(Math.round(lim));
+    const lim = Math.round(ma + (mb - ma) * 0.1);
+    if (mirror(c) < lim) c = mirror(lim);
   }
   return blackOnWhite ? (255 - c) / 255 : c / 255;
 }

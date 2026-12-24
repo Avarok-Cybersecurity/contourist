@@ -1,0 +1,9 @@
+{
+  "name": "contourist-oracle",
+  "private": true,
+  "description": "potrace 2.1.8, installed only to be called as a black box by the differential test and the benchmarks. Its files are never read or copied.",
+  "dependencies": {
+    "jimp": "0.14.0",
+    "potrace": "2.1.8"
+  }
+}

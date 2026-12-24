@@ -50,6 +50,14 @@ test('equal and array stops', () => {
   assert.deepEqual(loaded({ steps: [100, 180], threshold: 250 })._getRanges().map((s) => s.value), [250, 180, 100]);
   assert.deepEqual(loaded({ steps: [40, 80, 160], blackOnWhite: false, threshold: 20 })._getRanges().map((s) => s.value), [40, 80, 160]);
   assert.deepEqual(loaded({ steps: [], threshold: 150 })._getRanges().map((s) => s.value), [150]);
+  assert.deepEqual(loaded({ steps: 2.5, threshold: 200, rangeDistribution: 'equal' })._getRanges().map((s) => s.value), [200, 120]);
+});
+
+test('equal stops at the ends of the scale: no layers, or stops that collide', () => {
+  assert.deepEqual(loaded({ steps: 3, threshold: 0, rangeDistribution: 'equal' })._getRanges(), []);
+  assert.deepEqual(loaded({ steps: 3, threshold: 255, blackOnWhite: false, rangeDistribution: 'equal' })._getRanges(), []);
+  assert.throws(() => loaded({ threshold: 0, rangeDistribution: 'equal' })._getRanges(), { message: 'Invalid range "1...0"' });
+  assert.throws(() => loaded({ threshold: 255, blackOnWhite: false, rangeDistribution: 'equal' }).getSVG(), { message: 'Invalid range "255...254"' });
 });
 
 test('the default document: opacities follow the printed, rounded values', () => {
