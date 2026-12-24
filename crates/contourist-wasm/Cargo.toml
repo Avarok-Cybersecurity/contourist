@@ -16,7 +16,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 contourist-core = { path = "../contourist-core" }
 contourist-decode = { path = "../contourist-decode" }
-wasm-bindgen = "=0.2.129"
+wasm-bindgen = "=0.2.130"
 
 [lints]
 workspace = true
