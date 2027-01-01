@@ -1,8 +1,11 @@
 //! Luminance of RGBA pixels composited over white, one byte per pixel.
 
+use crate::math::floor;
+use alloc::vec::Vec;
+
 /// `Math.round` of ECMAScript for a non-negative finite value: round half up.
 pub fn js_round(x: f64) -> f64 {
-    let f = x.floor();
+    let f = floor(x);
     if x - f >= 0.5 { f + 1.0 } else { f }
 }
 

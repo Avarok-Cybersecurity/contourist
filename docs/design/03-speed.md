@@ -22,7 +22,8 @@ threads, since each worker gains the same per-image speed-up.
 
 ## Result
 
-Measured on the same machine (the [benchmark](05-bench.md)): end to end 2.2× on one thread and
-3.1× at 16 workers, which meets the end-to-end prediction; posterize 8.3×. The trace step alone
-(already-decoded input) is 2.5×, short of the predicted 4×; where the remaining time goes
-has not been profiled yet.
+On GitHub's Linux x86-64 runner (the [benchmark](05-bench.md)), 0.2.0 is 2.4× faster end to end on one
+thread and 3.4× with 4 workers, which meets the end-to-end prediction; posterize 6.7×. The trace step
+alone (already-decoded input) is 2.2×, short of the predicted 4×; where the remaining time goes has not
+been profiled yet. Reading PNG and JPEG files in WebAssembly, new in 0.2.0, made end to end 1.23× to 1.41×
+faster than 0.1.1 there and on two other runners; the trace step did not change (0.99× to 1.06×).

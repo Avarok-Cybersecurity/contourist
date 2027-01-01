@@ -2,6 +2,7 @@
 //! between the midpoints of its two edges.
 
 use crate::geom::{Pt, dpara, lerp};
+use alloc::vec::Vec;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Tag {

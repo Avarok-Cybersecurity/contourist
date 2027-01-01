@@ -1,6 +1,9 @@
 //! Luminance histogram, its cumulative tables and the between-class criterion used by the
 //! automatic thresholds (Liao, Chen and Chung's modified between-class variance).
 
+use alloc::vec;
+use alloc::vec::Vec;
+
 /// Pixel counts per luminance level.
 #[derive(Clone, Debug)]
 pub struct Histogram {

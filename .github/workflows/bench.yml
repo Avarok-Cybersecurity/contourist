@@ -1,0 +1,57 @@
+name: Bench
+
+# Measures this tree against the last release and potrace on GitHub's runners, when the code or
+# the benchmark changes. The job summary holds the table and the artifact the raw lines. Shared
+# runners are noisy: read the ratios, not the times.
+
+on:
+  pull_request:
+    paths: ["js/**", "crates/**", "bench/**", "scripts/build-wasm.sh", ".github/workflows/bench.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bench:
+    name: speed on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, binaryen: x86_64-linux, sha256: e959f2170af4c20c552e9de3a0253704d6a9d2766e8fdb88e4d6ac4bae9388fe }
+          - { os: ubuntu-24.04-arm, binaryen: aarch64-linux, sha256: 4b6bd61ba6cd3b18c993b4657d93426c782f9b91b74be0d38018cd8be1319376 }
+          - { os: macos-latest, binaryen: arm64-macos, sha256: 74428be348c1a09863e7b642a1fa948cabf8ec9561052233d8288e941951725b }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: rustup show active-toolchain || rustup toolchain install
+      # The wasm-opt a release is built with (release.yml).
+      - name: Install wasm-opt (binaryen 123, checksum-pinned)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/binaryen.tgz" https://github.com/WebAssembly/binaryen/releases/download/version_123/binaryen-version_123-${{ matrix.binaryen }}.tar.gz
+          echo "${{ matrix.sha256 }}  $RUNNER_TEMP/binaryen.tgz" | shasum -a 256 -c -
+          tar -xzf "$RUNNER_TEMP/binaryen.tgz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/binaryen-version_123/bin" >> "$GITHUB_PATH"
+      - run: sh scripts/build-wasm.sh
+      - run: npm ci && npm ci --prefix compat/oracle && npm ci --prefix bench/released
+      - run: node bench/fetch.mjs
+      - run: rm -rf bench/results && node bench/run.mjs --contender contourist,contourist-released,potrace
+      - run: node scripts/bench/compare.mjs bench/results/*.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-${{ matrix.os }}
+          path: bench/results/*.jsonl
+          if-no-files-found: error

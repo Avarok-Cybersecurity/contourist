@@ -1,6 +1,10 @@
 //! The optimal polygon of a closed path: the fewest straight segments, then the least
 //! penalty, over the possible segments of the published algorithm.
 
+use crate::math::sqrt;
+use alloc::vec;
+use alloc::vec::Vec;
+
 /// Prefix sums of x, y, xy, x², y² over the path points, relative to the first point; entry
 /// `k` holds the sums over points `0..k`.
 pub struct Sums {
@@ -166,7 +170,7 @@ pub fn penalty(pts: &[(i64, i64)], sums: &Sums, i: usize, j: usize) -> f64 {
     let a = (m.x2 - 2.0 * m.x * px) / m.count + px * px;
     let b = (m.xy - m.x * py - m.y * px) / m.count + px * py;
     let c = (m.y2 - 2.0 * m.y * py) / m.count + py * py;
-    (ex * ex * a + 2.0 * ex * ey * b + ey * ey * c).sqrt()
+    sqrt(ex * ex * a + 2.0 * ex * ey * b + ey * ey * c)
 }
 
 /// The optimal polygon as ascending point indices, starting at point 0.

@@ -8,7 +8,7 @@ contourist turns raster images into SVG outlines under the same `trace()` and `p
 functions, `Potrace` and `Posterizer` classes, options, constants, callbacks and output as
 [potrace](https://www.npmjs.com/package/potrace) 2.1.8. potrace's own 42-test suite passes
 unmodified against it. The tracer is written in Rust and compiled to WebAssembly, so there is no
-native build step. Install it with `npm install @avarok/contourist`
+native build step. Install it with `npm install --save-exact @avarok/contourist@0.2.0`
 ([npm](https://www.npmjs.com/package/@avarok/contourist)); it needs Node.js 20 or newer and is
 licensed MIT OR Apache-2.0.
 
@@ -45,7 +45,7 @@ Change one `require`. Nothing else has to change:
 + const potrace = require('@avarok/contourist');
 ```
 
-In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "^0.1.1"`. Every
+In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "0.2.0"`. Every
 export, option, constant, method and error has a row in
 [the compatibility notes](https://contourist.avarok.net/docs/compat/), including the two behaviours
 contourist fixes on purpose: a one-pixel-wide image returns its SVG instead of running out of

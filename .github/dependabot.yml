@@ -9,10 +9,6 @@ updates:
       prefix: "chore(deps)"
     labels:
       - "dependencies"
-    ignore:
-      # The crate pins the exact version, which must equal the CLI pinned in ci.yml and release.yml;
-      # all three move together, by hand.
-      - dependency-name: "wasm-bindgen"
 
   - package-ecosystem: "npm"
     directory: "/"

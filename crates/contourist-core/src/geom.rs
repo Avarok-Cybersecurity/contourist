@@ -1,5 +1,7 @@
 //! Small plane-geometry helpers over `(f64, f64)` points.
 
+use crate::math::sqrt;
+
 pub type Pt = (f64, f64);
 
 /// The point `t` of the way from `a` to `b`.
@@ -36,7 +38,7 @@ pub fn iprod1(p0: Pt, p1: Pt, p2: Pt, p3: Pt) -> f64 {
 }
 
 pub fn dist(a: Pt, b: Pt) -> f64 {
-    ((a.0 - b.0) * (a.0 - b.0) + (a.1 - b.1) * (a.1 - b.1)).sqrt()
+    sqrt((a.0 - b.0) * (a.0 - b.0) + (a.1 - b.1) * (a.1 - b.1))
 }
 
 /// The point at parameter `t` of the cubic Bezier `p0 p1 p2 p3`.
@@ -60,7 +62,7 @@ pub fn tangent_param(p0: Pt, p1: Pt, p2: Pt, p3: Pt, q0: Pt, q1: Pt) -> Option<f
     if qa == 0.0 || d < 0.0 {
         return None;
     }
-    let s = d.sqrt();
+    let s = sqrt(d);
     let r1 = (-qb + s) / (2.0 * qa);
     let r2 = (-qb - s) / (2.0 * qa);
     if (0.0..=1.0).contains(&r1) {

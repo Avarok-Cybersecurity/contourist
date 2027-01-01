@@ -47,10 +47,6 @@ jobs:
           echo "version=${pkg}" >> "$GITHUB_OUTPUT"
       - run: bash .github/scripts/registry-bootstrap.test.sh .github/scripts/registry-bootstrap.sh
       - run: rustup show active-toolchain || rustup toolchain install
-      - name: Install wasm-bindgen (the crate pins the exact CLI version)
-        uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21 # v2.90.4
-        with:
-          tool: wasm-bindgen@0.2.129
       - name: Install wasm-opt (binaryen 123, checksum-pinned; the shipped module is the optimised one that was benchmarked)
         shell: bash
         env:

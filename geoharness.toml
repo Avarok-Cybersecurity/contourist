@@ -64,11 +64,13 @@ mainSelector = "main"
 "/docs/" = ["docs/*.md", "docs/design/*.md"]
 "/docs/design/" = ["docs/DESIGN.md"]
 "/docs/compat/" = ["docs/COMPAT.md"]
+"/docs/dependencies/" = ["docs/DEPENDENCIES.md"]
 "/docs/design/01-interface/" = ["docs/design/01-interface.md"]
 "/docs/design/02-architecture/" = ["docs/design/02-architecture.md"]
 "/docs/design/03-speed/" = ["docs/design/03-speed.md"]
 "/docs/design/04-proof/" = ["docs/design/04-proof.md"]
 "/docs/design/05-bench/" = ["docs/design/05-bench.md"]
+"/docs/announcing-0.2.0/" = ["docs/announcing-0.2.0.md"]
 "/docs/announcing-0.1.0/" = ["docs/announcing-0.1.0.md"]
 
 # Cloudflare injects the Web Analytics beacon on avarok.net; admit it in the CSP instead of failing
@@ -77,7 +79,7 @@ mainSelector = "main"
 cloudflareWebAnalytics = true
 
 [llms]
-summary = "contourist traces bitmaps into SVG and is a drop-in replacement for the npm package potrace 2.1.8: require('@avarok/contourist') instead of require('potrace'), nothing else changes. The same trace() and posterize() functions, Potrace and Posterizer classes, options, callbacks and byte-identical SVG; potrace's own test suite passes unmodified. The tracer is Rust compiled to WebAssembly. MIT OR Apache-2.0, Node 20+."
+summary = "contourist traces bitmaps into SVG and is a drop-in replacement for the npm package potrace 2.1.8: require('@avarok/contourist') instead of require('potrace'); only BMP, GIF and TIFF files need Jimp installed beside it. It installs no other package. The same trace() and posterize() functions, Potrace and Posterizer classes, options, callbacks and byte-identical SVG; potrace's own test suite passes unmodified. The tracer is Rust compiled to WebAssembly. MIT OR Apache-2.0, Node 20+."
 
 [[llms.sections]]
 title = "Project"

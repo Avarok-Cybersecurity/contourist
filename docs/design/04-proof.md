@@ -13,10 +13,11 @@ checks.
 |-------|---------|-----------------------|
 | Golden replay: the spec author's 1,258 recorded cases (`docs/spec/golden/`), every input, option set and output byte | `node --test test/golden.test.js` | 1,258 identical |
 | Differential: 5,000 generated images (PNG and JPEG, shapes, gradients, noise, every colour type) with random trace and posterize options, against potrace 2.1.8 run as a black box | `node compat/differential/run.mjs --count 5000`, and again with `--seed 5001` | 5,000 of 5,000 identical in each range |
-| Decode differential: 3,000 random PNGs of every colour type, bit depth, interlace, palette, tRNS and gAMA, against Jimp 0.14 | `node compat/decode/run.mjs --count 3000` | 3,000 identical pixels, none declined |
+| Decode differential against Jimp 0.14: 3,000 random PNGs of every colour type, bit depth, interlace, palette, tRNS and gAMA; 3,000 random JPEGs, baseline and progressive, of every sampling, with restarts, Adobe segments and EXIF; and all of them damaged | `node compat/decode/run.mjs --count 3000` | no pixel differs; every undamaged file is read unless Jimp fails on it too (182 JPEGs with restarts) |
+| Without Jimp: the package alone in a directory traces PNG and JPEG files, and names Jimp for others | `node --test test/without-jimp.test.js` | ok |
 | potrace's own mocha suite, fetched at run time, through shims | `bash compat/run-upstream-suite.sh --expect 42` | `42 passing` |
-| JavaScript interface tests | `npm test` | 1,301 pass, 0 fail |
-| Rust unit, property and fuzz tests | `cargo test --workspace` | 29 pass |
+| JavaScript interface tests | `npm test` | 1,313 pass, 0 fail |
+| Rust unit, property and fuzz tests | `cargo test --workspace` | 36 pass |
 | Declarations | `npm run check:types` | current, and `test/types-usage.ts` compiles with `--strict` |
 | Guards: files ≤ 250 lines, `forbid(unsafe_code)`, no local paths | `bash scripts/guards.sh` | clear |
 | Licences and advisories | `cargo deny check` | ok |
@@ -60,6 +61,12 @@ holds two of these outlines with potrace's output.
 | stops.test "equal stops keep potrace's exact doubles" | light-on-dark stops computed as `T + step·k` | fails |
 | upstream suite; compat-defects "kept: a second image keeps the first image's paths" | loading an image resets the processed flag | upstream 40 passing, 2 failing; the compat test fails |
 | decode differential | 16-bit samples as `v >> 8` | 174 of 500 files differ, exit 1 |
+| decode differential, JPEG (400 files) | cos(pi/16) as 4016/4096 instead of 4017 | 221 differ, exit 1 |
+| decode differential, JPEG (400 files) | the blue share of green as 0.34414 instead of 0.3441363 | 11 differ, exit 1 |
+| decode differential, JPEG (400 files) | restart intervals in which Jimp loses count decoded rather than declined | 27 differ, exit 1 |
+| decode differential, JPEG (400 files) | the last entry of a name kept instead of the first; a date Jimp fails on accepted | 3 and 6 differ, exit 1 |
+| decode differential, damaged PNG (400 files) | chunk checksums not compared | 12 differ, exit 1 |
+| check-no-dependencies | a crate added to contourist-wasm | "contourist-wasm links other crates", exit 1 |
 | load.test "PNGs of every colour type…" | red and blue swapped for RGB PNGs | fails. The golden PNGs alone did not catch this, so the 300 written PNGs were added |
 | trace "a_level_equal_to_the_threshold_is_foreground" | `l <= t` changed to `l < t` | fails |
 | luminance "single_pixel_examples" | green weight 0.7153 → 0.7152 | fails. The first attempt passed unnoticed, so the cases G = 72 and G = 216, which straddle a rounding boundary, were added |
@@ -88,6 +95,6 @@ installed black box (`compat/oracle/`, exact pins). The upstream suite is
 downloaded when it runs: only its `test/` folder is extracted, and the run
 prints only mocha's summary line and, with `--titles`, the titles and first
 assertion lines of failing tests. The suite is deleted afterwards and never
-committed. Jimp 0.14's source was read (it is MIT) to match its decoding;
-jpeg-js and exif-parser are called through Jimp's own copies, and no code was
-derived from them.
+committed. The sources of Jimp 0.14
+and exif-parser (MIT) and jpeg-js (BSD-3-Clause and Apache-2.0) were read to
+match their decoding; NOTICE says what follows them.

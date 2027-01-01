@@ -1,5 +1,5 @@
 # cargo-deny configuration. CI runs it on every push and pull request.
-# Dev-dependencies are excluded: proptest and png (as a test encoder) never ship. potrace
+# Dev-dependencies are excluded: proptest never ships. potrace
 # (GPL-2.0) is an npm black-box test oracle, not a crate. The published graph is checked.
 
 [graph]

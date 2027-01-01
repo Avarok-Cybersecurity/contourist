@@ -3,6 +3,8 @@
 use crate::fixed::push_coord;
 use crate::geom::Pt;
 use crate::smooth::{Segment, Tag};
+use alloc::string::String;
+use alloc::vec::Vec;
 
 fn push_point(out: &mut String, p: Pt, sx: f64, sy: f64) {
     push_coord(out, p.0 * sx);

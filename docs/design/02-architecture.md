@@ -1,10 +1,10 @@
 # 02: Architecture
 
 contourist has three layers. A thin CommonJS layer carries potrace's interface
-and does all I/O. A WebAssembly module, built with wasm-bindgen from two pure
-Rust crates, does the numeric work: decoding PNG, luminance, thresholds, and the
-whole tracing pipeline down to the path text. Jimp 0.14 decodes everything the
-fast decoder does not take. The algorithm is the one Peter Selinger published in
+and does all I/O. A WebAssembly module, built from two pure Rust crates and no
+others, does the numeric work: decoding PNG and JPEG, luminance, thresholds, and
+the whole tracing pipeline down to the path text. Jimp 0.14, if the user has
+installed it, decodes everything else. The algorithm is the one Peter Selinger published in
 "Potrace: a polygon-based tracing algorithm" (2003), written from that paper and
 from the behaviour docs/spec/ records, not from any potrace source.
 
@@ -15,9 +15,9 @@ from the behaviour docs/spec/ records, not from any potrace source.
                         |
    js/index.js  potrace.js  posterizer.js  histogram.js   <- interface, options, I/O
                         |
-                  js/engine.js                             <- the only wasm caller
+            js/engine.js, js/wasm.js                       <- the only wasm caller
                         |
-        crates/contourist-wasm (wasm-bindgen)
+        crates/contourist-wasm (entry points, shared buffers)
            |                         |
  crates/contourist-core     crates/contourist-decode       <- pure, no I/O, forbid(unsafe)
 ```
@@ -48,13 +48,33 @@ printed digits.
 
 ## Decoding (contourist-decode)
 
-PNG files are checked structurally first: signature, whole chunks, CRCs, only
-known chunk types, nothing after IEND. Then the png crate inflates and
-unfilters them, and samples become RGBA by the rules Jimp's decoder follows. Any
-file that fails the check (APNG, unknown chunks, corruption) goes to Jimp
-unchanged, so the fast path cannot change a result. JPEG files go to the jpeg-js
-copy Jimp itself loads, without Jimp's wrapper, unless their EXIF orientation
-asks for a rotation, which Jimp then does.
+A PNG is checked structurally first: signature, whole chunks, CRCs, chunk order,
+no chunk a reader must understand and we do not, nothing after IEND. Node's zlib
+then inflates the data, limited to the bytes the image needs, and the crate
+undoes the filters and turns samples into RGBA by the rules Jimp's decoder
+follows. A JPEG may be baseline, extended or progressive, with one, three or
+four components and any sampling factors. T.81 leaves the rounding of the inverse
+transform open, so its arithmetic is that of jpeg-js, the decoder inside Jimp.
+Jimp also turns an image as its EXIF orientation says, and ignores EXIF data in
+which any entry is unreadable; `exif.rs` does the same.
+
+Anything else returns `None`: APNG, damaged files, and every JPEG that jpeg-js
+itself cannot read. Such a file goes to Jimp unchanged, or to an error that names
+it, so a reader here cannot change a result. Files above Jimp's limits (100
+million pixels, 512 MB of working memory) count among them.
+
+## The WebAssembly boundary
+
+Arguments and results are numbers. Files, pixels and text go through buffers the
+module owns: JavaScript asks for one by size, writes at the address it gets,
+calls, and copies the output from the address and length the call left
+(`memory.rs`, `js/wasm.js`). Nothing here needs `unsafe`.
+
+Rust counts the usual mark for an exported function (`no_mangle`) as unsafe code,
+which these crates forbid. So the functions are ordinary public ones, and
+`scripts/build-wasm.sh` links twice: once exporting everything, to learn what
+Rust called them, and once exporting only them. `js/wasm.js` takes the name from
+the end of each exported symbol.
 
 ## Threads
 
@@ -75,6 +95,5 @@ first maximum is the one printed.
 ## Build
 
 `npm run build:wasm` (`scripts/build-wasm.sh`) builds `contourist-wasm` for
-`wasm32-unknown-unknown`, runs wasm-bindgen with the pinned CLI version, and
-optimises with wasm-opt when present. The output, `js/wasm/`, is not committed;
+`wasm32-unknown-unknown`, as above, and optimises with wasm-opt when present. The output, `js/wasm/`, is not committed;
 CI builds it and `npm pack` ships it.

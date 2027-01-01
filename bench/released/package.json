@@ -1,0 +1,9 @@
+{
+  "name": "contourist-released",
+  "private": true,
+  "description": "The last release of contourist, which the Bench workflow compares with this tree.",
+  "dependencies": {
+    "@avarok/contourist": "0.1.1",
+    "jimp": "0.14.0"
+  }
+}

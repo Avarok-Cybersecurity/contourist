@@ -33,12 +33,12 @@ migration = [
 [[stats]]
 label = "faster end to end vs potrace"
 sub = "{ours} vs {theirs} ms per image · image file in, SVG out · 1 thread"
-from = { file = "bench/results/2026-12-24-apple-m3-max.jsonl", key = "contender", where = { workload = "e2e", threads = 1 }, metric = "msPerImage", ours = "contourist", theirs = "potrace", better = "lower" }
+from = { file = "bench/results/2027-01-01-github-linux-x64.jsonl", key = "contender", where = { workload = "e2e", threads = 1 }, metric = "msPerImage", ours = "contourist", theirs = "potrace", better = "lower" }
 
 [[stats]]
 label = "faster at posterize, 4 steps"
 sub = "{ours} vs {theirs} ms per image · 1 thread"
-from = { file = "bench/results/2026-12-24-apple-m3-max.jsonl", key = "contender", where = { workload = "posterize4", threads = 1 }, metric = "msPerImage", ours = "contourist", theirs = "potrace", better = "lower" }
+from = { file = "bench/results/2027-01-01-github-linux-x64.jsonl", key = "contender", where = { workload = "posterize4", threads = 1 }, metric = "msPerImage", ours = "contourist", theirs = "potrace", better = "lower" }
 
 [[stats]]
 label = "on potrace's own tests"
@@ -46,15 +46,15 @@ sub = "potrace 2.1.8's 42 tests pass unmodified against contourist"
 value = "0 fail"
 
 [bench]
-file = "bench/results/2026-12-24-apple-m3-max.jsonl"
+file = "bench/results/2027-01-01-github-linux-x64.jsonl"
 key = "contender"
 where = { workload = "e2e", threads = 1 }
 metric = "msPerImage"
 title = "Trace 6 images end to end (PNG or JPEG in, SVG out), 1 thread"
-caption = "Median of {runs} runs on an {machine}, Node {node}. Output is checked identical before timing; raw data is committed and the chart is generated from it."
+caption = "Median of {runs} runs on a GitHub runner ({machine}, 4 CPUs), Node {node}. Output is checked identical before timing; raw data is committed and the chart is generated from it."
 unit = "milliseconds per image, lower is better"
 rows = [
-  { match = "contourist", label = "contourist 0.1.0", ours = true },
+  { match = "contourist", label = "contourist 0.2.0", ours = true },
   { match = "potrace", label = "potrace 2.1.8", ours = false },
 ]
 

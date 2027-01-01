@@ -1,6 +1,6 @@
 {
   "name": "@avarok/contourist",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Bitmap to SVG tracing with the potrace 2.1.8 interface and byte-identical output; the tracer is Rust compiled to WebAssembly.",
   "keywords": [
     "potrace",
@@ -31,7 +31,6 @@
   "files": [
     "js/*.js",
     "js/index.d.ts",
-    "js/wasm/contourist_wasm.js",
     "js/wasm/contourist_wasm_bg.wasm",
     "LICENSE-MIT",
     "LICENSE-APACHE",
@@ -56,11 +55,14 @@
     "oracle:install": "npm ci --prefix compat/oracle",
     "bench:fetch": "node bench/fetch.mjs"
   },
-  "dependencies": {
-    "jimp": "^0.14.0"
+  "peerDependenciesMeta": {
+    "jimp": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "22.20.7",
+    "jimp": "0.14.0",
     "typescript": "5.9.3"
   }
 }

@@ -3,7 +3,13 @@
 //! stays within the tolerance. The fewest segments win, then the least penalty.
 
 use crate::geom::{Pt, bezier, cprod, dist, dpara, iprod, iprod1, lerp, tangent_param};
+use crate::math::sqrt;
 use crate::smooth::{Segment, Tag};
+use alloc::vec;
+use alloc::vec::Vec;
+
+/// `Math.cos(179 * Math.PI / 180)`, which `core` cannot compute.
+const COS_179_DEGREES: f64 = -0.9998476951563913;
 
 fn sign(x: f64) -> i8 {
     if x > 0.0 {
@@ -58,7 +64,7 @@ pub fn optimise(segs: &[Segment], tolerance: f64) -> Vec<Segment> {
         conv,
         areac,
         tolerance,
-        cos179: (179.0 * core::f64::consts::PI / 180.0).cos(),
+        cos179: COS_179_DEGREES,
     };
     let mut prev = vec![0usize; m + 1];
     let mut pen = vec![0.0f64; m + 1];
@@ -145,7 +151,7 @@ impl Context<'_> {
         if tri == 0.0 {
             return None;
         }
-        let alpha = 2.0 - (4.0 - area / tri / 0.3).sqrt();
+        let alpha = 2.0 - sqrt(4.0 - area / tri / 0.3);
         let c1 = lerp(t * alpha, p0, p1);
         let c2 = lerp(s * alpha, p3, p2);
         let mut pen = 0.0;

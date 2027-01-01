@@ -22,8 +22,8 @@ disclosed with the patched release, crediting the reporter unless you prefer oth
 ## Threat model
 
 contourist traces untrusted images into SVG. Its Rust core performs no I/O and forbids `unsafe`
-code; the WebAssembly module receives one RGBA buffer per call; image decoding is done by Jimp
-(MIT), as in potrace.
+code, including the readers of PNG and JPEG files; Node's zlib inflates PNG data, to no more bytes
+than the image needs. Other formats, and files those readers decline, go to Jimp if it is installed.
 
 **In scope:**
 
