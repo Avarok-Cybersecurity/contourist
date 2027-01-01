@@ -4,6 +4,11 @@ All notable changes to contourist are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2027-01-01
+
+The first version of 0.2 on npm: 0.2.0 was tagged on GitHub and never reached the registry. The package is the same
+apart from its version number.
+
 ## [0.2.0] - 2027-01-01
 
 ### Changed
@@ -58,6 +63,7 @@ All notable changes to contourist are recorded here. The format follows
 - URL inputs are fetched with Node's `fetch` rather than through Jimp's URL loader, so request
   headers do not follow a redirect to another origin.
 
+[0.2.1]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Avarok-Cybersecurity/contourist/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Avarok-Cybersecurity/contourist/releases/tag/v0.1.0

@@ -12,7 +12,7 @@ and JPEG files itself, with exactly the same pixels.
 ## What do I have to do?
 
 ```sh
-npm install --save-exact @avarok/contourist@0.2.0
+npm install --save-exact @avarok/contourist@0.2.1
 ```
 
 - **If you trace PNG or JPEG files: nothing else.**

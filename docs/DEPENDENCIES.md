@@ -5,7 +5,7 @@ Linux, in the same way for each on 31 December 2026:
 
 | | packages besides itself |
 |---|---:|
-| contourist 0.2.0 | 0 |
+| contourist 0.2.1 | 0 |
 | contourist 0.1.1 | 90 |
 | potrace 2.1.8 | 76 |
 
@@ -29,4 +29,4 @@ potrace, because a package under it asks for Node 22; `yarn add --ignore-engines
 
 ## The pin
 
-An exact pin (`"@avarok/contourist": "0.2.0"`) means that no later version reaches you before you choose it.
+An exact pin (`"@avarok/contourist": "0.2.1"`) means that no later version reaches you before you choose it.
