@@ -47,7 +47,7 @@ output is checked identical before anything is timed. Every number is in the tab
 ## Quick start
 
 ```sh
-npm install @avarok/contourist
+npm install --save-exact @avarok/contourist@0.1.1
 ```
 
 ```js
@@ -79,7 +79,8 @@ Change the `require`; nothing else:
 + const potrace = require('@avarok/contourist');
 ```
 
-In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "^0.1.1"`. Item-by-item status,
+In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "0.1.1"`.
+The pin is exact, so no later version reaches you before you choose it. Item-by-item status,
 including the two behaviours contourist fixes on purpose (a one-pixel-wide image no longer hangs, and a decode
 error reaches your callback instead of being thrown uncaught): [docs/COMPAT.md](docs/COMPAT.md).
 
@@ -114,10 +115,10 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, Node 22.23.2. Each 
 
 ### How it compares
 
-| library | version measured | API | licence | how it traces |
-|---|---|---|---|---|
-| **contourist** | 0.1.0 | potrace 2.1 | MIT OR Apache-2.0 | Rust in WebAssembly, one call per image; same decoding as potrace |
-| potrace (npm) | 2.1.8 | potrace | GPL-2.0 | pure JavaScript, per-pixel objects |
+| library | version measured | API | licence | how it traces | [dependencies](docs/DEPENDENCIES.md), all levels |
+|---|---|---|---|---|---:|
+| **contourist** | 0.1.0 | potrace 2.1 | MIT OR Apache-2.0 | Rust in WebAssembly, one call per image; same decoding as potrace | 90: 76 installed, 14 built in |
+| potrace (npm) | 2.1.8 | potrace | GPL-2.0 | pure JavaScript, per-pixel objects | 76 |
 
 Other tracers, such as `imagetracerjs` and VTracer, trace colour images with different algorithms and output; they
 are not drop-in replacements and were not measured.

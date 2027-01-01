@@ -23,5 +23,6 @@ local_paths='/private/t[m]p|/U[s]ers/|/home/[a-z]'
 if git grep -n -I -E "$local_paths"; then
   fail "" "a committed file contains a local machine path"
 fi
+bash scripts/check-pins.sh || offenders=$((offenders + 1))
 [ "$offenders" -eq 0 ] || { echo "${offenders} guard failure(s)"; exit 1; }
 echo "guards: all clear"

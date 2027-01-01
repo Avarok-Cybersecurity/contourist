@@ -6,6 +6,11 @@ All notable changes to contourist are recorded here. The format follows
 
 ## [Unreleased]
 
+### Documentation
+
+- Every shown install line pins the exact version, and [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) counts the
+  dependencies on all levels beside those of potrace. CI checks the pins.
+
 ## [0.1.1] - 2026-12-24
 
 ### Fixed
