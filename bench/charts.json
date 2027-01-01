@@ -1,8 +1,14 @@
 {
   "name": "contourist",
   "inputs": [
-    "bench/results/2026-12-24-apple-m3-max.jsonl"
+    "bench/results/2027-01-01-github-linux-x64.jsonl"
   ],
+  "machines": [
+    { "label": "Linux x86-64, AMD EPYC 9V74", "input": "bench/results/2027-01-01-github-linux-x64.jsonl" },
+    { "label": "Linux arm64", "input": "bench/results/2027-01-01-github-linux-arm64.jsonl" },
+    { "label": "macOS arm64, Apple M1", "input": "bench/results/2027-01-01-github-macos-arm64.jsonl" }
+  ],
+  "before": "contourist-released",
   "docs": [
     "README.md",
     "docs/design/05-bench.md"
@@ -18,8 +24,8 @@
     "workload": "e2e",
     "threads": [
       1,
-      4,
-      16
+      2,
+      4
     ]
   },
   "workloadNames": {
