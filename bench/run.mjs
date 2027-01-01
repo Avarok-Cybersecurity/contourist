@@ -18,7 +18,7 @@ const contenders = values.contender === undefined ? ['contourist', 'potrace'] : 
 // Five processes per cell is the method docs/design/05-bench.md describes.
 const reps = values.reps === undefined ? 5 : Number(values.reps);
 const MAX_LOAD = 8;
-const CELLS = [['e2e', 1], ['decoded', 1], ['posterize4', 1], ['e2e', 4], ['e2e', 16]]
+const CELLS = [['e2e', 1], ['decoded', 1], ['posterize4', 1], ['e2e', 2], ['e2e', 4]]
   .filter(([w]) => values.only === undefined || values.only.split(',').includes(w));
 
 const inputs = JSON.parse(readFileSync(new URL('./inputs.json', import.meta.url), 'utf8'));

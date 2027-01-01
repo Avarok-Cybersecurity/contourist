@@ -2,6 +2,7 @@
 //! order, each removed from the working bitmap by inverting its interior.
 
 use crate::bitmap::Bitmap;
+use alloc::vec::Vec;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TurnPolicy {

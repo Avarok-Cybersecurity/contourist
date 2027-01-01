@@ -2,6 +2,8 @@
 
 use super::scan::Layout;
 use crate::be16;
+use alloc::vec;
+use alloc::vec::Vec;
 
 /// Jimp refuses images above these two limits, and so they are not read here.
 const MAX_PIXELS: usize = 100_000_000;

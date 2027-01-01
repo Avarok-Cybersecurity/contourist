@@ -1,7 +1,7 @@
 name: Bench
 
 # Measures this tree against the last release and potrace on GitHub's runners, when the code or
-# the benchmark changes. The job summary holds the table and the log the raw lines. Shared
+# the benchmark changes. The job summary holds the table and the artifact the raw lines. Shared
 # runners are noisy: read the ratios, not the times.
 
 on:
@@ -50,4 +50,8 @@ jobs:
       - run: node bench/fetch.mjs
       - run: rm -rf bench/results && node bench/run.mjs --contender contourist,contourist-released,potrace
       - run: node scripts/bench/compare.mjs bench/results/*.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
-      - run: cat bench/results/*.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-${{ matrix.os }}
+          path: bench/results/*.jsonl
+          if-no-files-found: error

@@ -10,14 +10,14 @@ let jimp;
 
 function load() {
   if (jimp !== undefined) return jimp;
-  let found;
   try {
-    found = require('jimp');
+    // Only whether jimp is there: a jimp that lacks one of its own packages is a different fault.
+    require.resolve('jimp');
   } catch (cause) {
-    // A jimp that is there but lacks one of its own packages is a different fault.
-    if (cause.code !== 'MODULE_NOT_FOUND' || !cause.message.includes("'jimp'")) throw cause;
+    if (cause.code !== 'MODULE_NOT_FOUND') throw cause;
     throw Object.assign(new Error(MISSING, { cause }), { code: 'ERR_JIMP_NOT_INSTALLED' });
   }
+  const found = require('jimp');
   if (typeof found.read !== 'function') {
     throw Object.assign(new Error(`${MISSING} (the jimp installed here has another interface)`), { code: 'ERR_JIMP_NOT_INSTALLED' });
   }

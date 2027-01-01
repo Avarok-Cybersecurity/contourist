@@ -12,6 +12,11 @@ publish.workspace = true
 keywords = ["potrace", "tracing", "vectorize", "svg", "bitmap"]
 categories = ["graphics", "multimedia::images"]
 
+[features]
+default = ["std"]
+# Square roots by the machine instead of in software. The result is the same.
+std = []
+
 [dependencies]
 
 [dev-dependencies]

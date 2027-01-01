@@ -3,6 +3,8 @@
 //! comparison would choose. Sums are formed left to right, like that scan.
 
 use crate::histogram::Tables;
+use alloc::vec;
+use alloc::vec::Vec;
 
 /// Thresholds `lo <= t1 < ... < tk' <= hi - 2` maximising
 /// `score(lo, t1) + score(t1 + 1, t2) + ... + score(tk' + 1, hi)`, with `k' = min(k, hi-lo-1)`.

@@ -1,5 +1,7 @@
 //! The entropy-coded bits of a scan, and Huffman codes (ITU T.81, annex C and F.2.2).
 
+use alloc::vec::Vec;
+
 /// Codes up to this many bits are found in one step.
 const FAST: u32 = 9;
 

@@ -1,6 +1,7 @@
 //! Turns an image as its EXIF orientation says (EXIF 2.3, tag 274).
 
 use crate::Rgba;
+use alloc::vec::Vec;
 
 pub fn turn(image: Rgba, orientation: u8) -> Rgba {
     if orientation < 2 {

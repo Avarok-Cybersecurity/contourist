@@ -2,6 +2,9 @@
 //! The coefficients, the use of 64-bit floating point and the truncation are those of jpeg-js
 //! 0.4, the decoder inside Jimp 0.14: see THIRD-PARTY-NOTICES.md.
 
+use alloc::vec;
+use alloc::vec::Vec;
+
 /// The samples of one component, at its own resolution.
 pub struct Plane {
     pub samples: Vec<u8>,
@@ -66,14 +69,14 @@ pub fn rgba(planes: &[Plane], model: Model, width: usize, height: usize) -> Vec<
             Model::YCbCr => {
                 let lines = [row(0), row(1), row(2)];
                 for (px, x) in out.zip(0..width) {
-                    let ycc = std::array::from_fn(|i| lines[i][columns[i][x]]);
+                    let ycc = core::array::from_fn(|i| lines[i][columns[i][x]]);
                     px[..3].copy_from_slice(&rgb(ycc).map(|v| v as u8));
                 }
             }
             Model::Cmyk | Model::Ycck => {
                 let lines = [row(0), row(1), row(2), row(3)];
                 for (px, x) in out.zip(0..width) {
-                    let [a, b, c, k]: [u8; 4] = std::array::from_fn(|i| lines[i][columns[i][x]]);
+                    let [a, b, c, k]: [u8; 4] = core::array::from_fn(|i| lines[i][columns[i][x]]);
                     let inks = if model == Model::Ycck {
                         // Twice taken from 255, as the original does, before it is truncated.
                         rgb([a, b, c]).map(|v| (255.0 - (255.0 - v)) as u8)

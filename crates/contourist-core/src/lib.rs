@@ -1,6 +1,11 @@
 //! contourist-core: the tracing engine behind contourist. Pure functions over byte slices; the
 //! JavaScript layer does all I/O.
 #![forbid(unsafe_code)]
+#![cfg_attr(not(feature = "std"), no_std)]
+
+extern crate alloc;
+
+use alloc::string::String;
 
 pub mod adjust;
 pub mod bitmap;
@@ -9,6 +14,7 @@ pub mod fixed;
 pub mod geom;
 pub mod histogram;
 pub mod luminance;
+mod math;
 pub mod multilevel;
 pub mod opticurve;
 pub mod polygon;

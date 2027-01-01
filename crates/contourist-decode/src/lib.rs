@@ -2,6 +2,11 @@
 //! Anything outside the verified set returns `None`, and the JavaScript layer hands the file to
 //! Jimp when the user has installed it, so a reader here never changes a result.
 #![forbid(unsafe_code)]
+#![no_std]
+
+extern crate alloc;
+
+use alloc::vec::Vec;
 
 pub mod exif;
 pub mod jpeg;

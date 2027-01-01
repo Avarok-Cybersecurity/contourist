@@ -3,6 +3,9 @@
 //! grey or RGB pixel equal to the tRNS key becomes 0,0,0,0. Gamma and colour-space chunks are
 //! ignored. The caller inflates the zlib stream between the two calls: Node has zlib built in.
 
+use alloc::vec;
+use alloc::vec::Vec;
+
 mod crc;
 mod file;
 mod unfilter;
@@ -152,7 +155,8 @@ impl Painter {
 
     fn to8(&self, v: u16) -> u8 {
         match self.depth {
-            16 => (f64::from(u32::from(v) * 255) / 65535.0).round() as u8,
+            // v * 255 / 65535 rounded to nearest; there are no ties, because 257 is odd.
+            16 => ((u32::from(v) + 128) / 257) as u8,
             8 => v as u8,
             d => (v * 255 / ((1 << d) - 1)) as u8,
         }

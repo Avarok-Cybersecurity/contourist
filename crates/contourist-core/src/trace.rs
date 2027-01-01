@@ -7,6 +7,7 @@ use crate::histogram::{Histogram, auto_threshold};
 use crate::opticurve::optimise;
 use crate::polygon::{Sums, best_polygon};
 use crate::smooth::{Segment, smooth};
+use alloc::vec::Vec;
 
 /// The options that shape outlines. Values are the caller's, unvalidated, as numbers.
 #[derive(Clone, Copy, Debug)]

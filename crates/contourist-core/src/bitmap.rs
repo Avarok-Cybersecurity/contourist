@@ -6,6 +6,9 @@
 //! row. Width-1 images use plain bounds instead (see docs/COMPAT.md): with the linear rule
 //! their paths never close.
 
+use alloc::vec;
+use alloc::vec::Vec;
+
 #[derive(Clone, Debug)]
 pub struct Bitmap {
     pub w: i64,

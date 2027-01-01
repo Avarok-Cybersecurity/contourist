@@ -27,7 +27,7 @@ MIT OR Apache-2.0.
 
 ---
 
-**Status.** Version 0.1.1.
+**Status.** Version 0.2.0.
 
 **What it is.** contourist turns a raster image (PNG, JPEG, an already-decoded Jimp image, or with Jimp installed
 BMP, GIF and TIFF) into an
@@ -48,7 +48,7 @@ output is checked identical before anything is timed. Every number is in the tab
 ## Quick start
 
 ```sh
-npm install --save-exact @avarok/contourist@0.1.1
+npm install --save-exact @avarok/contourist@0.2.0
 ```
 
 ```js
@@ -80,7 +80,7 @@ Change the `require`:
 + const potrace = require('@avarok/contourist');
 ```
 
-In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "0.1.1"`.
+In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "0.2.0"`.
 The pin is exact, so no later version reaches you before you choose it.
 
 **Do you trace BMP, GIF or TIFF files?** Then also run `npm install --save-exact jimp@0.14.0`. potrace brings Jimp and the

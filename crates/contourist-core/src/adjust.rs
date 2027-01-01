@@ -1,7 +1,9 @@
 //! Vertex adjustment: each polygon vertex moves to the point of its unit square nearest (in
 //! summed squared distance) to the best-fit lines of its two adjacent polygon edges.
 
+use crate::math::sqrt;
 use crate::polygon::Sums;
+use alloc::vec::Vec;
 
 type Quad = [[f64; 3]; 3];
 
@@ -42,18 +44,18 @@ fn line_form(sums: &Sums, i: usize, j: usize) -> Quad {
     let mut a = (m.x2 - m.x * m.x / k) / k;
     let b = (m.xy - m.x * m.y / k) / k;
     let mut c = (m.y2 - m.y * m.y / k) / k;
-    let lambda = (a + c + ((a - c) * (a - c) + 4.0 * b * b).sqrt()) / 2.0;
+    let lambda = (a + c + sqrt((a - c) * (a - c) + 4.0 * b * b)) / 2.0;
     a -= lambda;
     c -= lambda;
     let (dx, dy) = if a.abs() >= c.abs() {
-        let l = (a * a + b * b).sqrt();
+        let l = sqrt(a * a + b * b);
         if l != 0.0 {
             (-b / l, a / l)
         } else {
             (0.0, 0.0)
         }
     } else {
-        let l = (c * c + b * b).sqrt();
+        let l = sqrt(c * c + b * b);
         if l != 0.0 {
             (-c / l, b / l)
         } else {

@@ -1,6 +1,9 @@
 //! JPEG files to RGBA: baseline, extended and progressive Huffman-coded images of 8-bit samples
 //! (ITU T.81), turned as their EXIF orientation says. Damaged and unusual files give `None`.
 
+use alloc::vec;
+use alloc::vec::Vec;
+
 mod color;
 mod frame;
 mod huffman;

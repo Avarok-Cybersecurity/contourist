@@ -3,6 +3,7 @@
 
 use super::crc::crc32;
 use crate::be32;
+use alloc::vec::Vec;
 
 const SIGNATURE: [u8; 8] = [137, 80, 78, 71, 13, 10, 26, 10];
 

@@ -33,21 +33,21 @@ dependencies = [
 
 [[package]]
 name = "contourist-core"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "contourist-decode"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "proptest",
 ]
 
 [[package]]
 name = "contourist-wasm"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "contourist-core",
  "contourist-decode",

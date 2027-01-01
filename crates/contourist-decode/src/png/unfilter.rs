@@ -1,5 +1,7 @@
 //! Undoes the per-row filters of a PNG in place (PNG specification, section 9).
 
+use alloc::vec;
+
 /// `pass` is rows of `line` bytes, each led by its filter type. `bpp` is the distance in bytes
 /// to the pixel on the left. `None` for an unknown filter type.
 pub fn unfilter(pass: &mut [u8], line: usize, bpp: usize) -> Option<()> {

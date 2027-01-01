@@ -3,7 +3,7 @@
 //! T.81 leaves the rounding open, so the constants, shifts and order of operations here are
 //! those of jpeg-js 0.4, the decoder inside Jimp 0.14: see THIRD-PARTY-NOTICES.md.
 
-use std::num::Wrapping;
+use core::num::Wrapping;
 
 type W = Wrapping<i32>;
 
@@ -51,7 +51,7 @@ fn halves(a: W, b: W) -> (W, W) {
 #[inline(always)]
 fn transform(p: &mut [W; 64], at: usize, step: usize, pass: &Pass) {
     let i = |k: usize| (at + k * step) & 63;
-    let v: [W; 8] = std::array::from_fn(|k| p[i(k)]);
+    let v: [W; 8] = core::array::from_fn(|k| p[i(k)]);
     if v[1..].iter().all(|&c| c.0 == 0) {
         let t = round(SQRT2 * v[0], pass.flat);
         (0..8).for_each(|k| p[i(k)] = t);
@@ -86,7 +86,7 @@ fn transform(p: &mut [W; 64], at: usize, step: usize, pass: &Pass) {
 
 /// Dequantises one block and writes its 8 x 8 samples to `out`, whose rows are `stride` apart.
 pub fn block(coefficients: &[i16; 64], quantisers: &[i32; 64], out: &mut [u8], stride: usize) {
-    let mut p: [W; 64] = std::array::from_fn(|i| w(i32::from(coefficients[i])) * w(quantisers[i]));
+    let mut p: [W; 64] = core::array::from_fn(|i| w(i32::from(coefficients[i])) * w(quantisers[i]));
     for row in 0..8 {
         transform(&mut p, 8 * row, 1, &ROWS);
     }

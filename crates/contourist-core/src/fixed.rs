@@ -3,6 +3,8 @@
 //! `toFixed` rounds the exact binary value of the double, and an exact tie goes to the larger
 //! magnitude. Rust's `{:.3}` rounds ties to even, so the rounding is done here on integers.
 
+use alloc::format;
+use alloc::string::String;
 use core::fmt::Write;
 
 /// Appends `x.toFixed(3)`.

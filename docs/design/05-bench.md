@@ -38,7 +38,7 @@ generated ones. The images are not committed.
 | end to end | `trace(buffer, {}, cb)`: decode, trace and print the SVG |
 | decoded input | `new Potrace()`, `loadImage(jimpImage)`, `getSVG()`: tracing and printing only |
 | posterize, 4 steps | `posterize(buffer, {steps: 4}, cb)` |
-| end to end on 4 and 16 threads | the end-to-end loop in each of N `worker_threads` at once |
+| end to end on 2 and 4 threads | the end-to-end loop in each of N `worker_threads` at once |
 
 ## Method
 

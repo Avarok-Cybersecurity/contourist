@@ -51,6 +51,7 @@ pub fn crc32(bytes: &[u8]) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::crc32;
+    use alloc::vec::Vec;
 
     #[test]
     fn known_values() {
