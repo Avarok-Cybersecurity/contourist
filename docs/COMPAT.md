@@ -107,9 +107,13 @@ a test of the same name in `test/compat-defects.test.js` or the Rust tests.
 
 | Item | contourist |
 |------|------------|
-| Inputs: path, URL, Buffer, ArrayBuffer, Jimp instance | same (Jimp 0.14 decodes them) |
-| Pixels of decoded images | same: PNGs take a WebAssembly decoder that is checked against Jimp, JPEGs take the jpeg-js copy Jimp loads, and anything else, or anything those decline, goes through `Jimp.read` |
-| A Jimp instance from a different copy of Jimp | rejected, as by potrace (`instanceof` fails) |
+| PNG and JPEG files, as a path, URL, Buffer or ArrayBuffer | same |
+| BMP, GIF and TIFF files | **differs**: same once you run `npm install --save-exact jimp@0.14.0`. Without Jimp the callback gets an error that says so, with `code` `ERR_JIMP_NOT_INSTALLED`. potrace brings Jimp and the 75 packages under it; contourist has no dependencies. Tests: `test/without-jimp.test.js` |
+| PNG and JPEG files that are damaged, and animated PNGs | **differs**: same with Jimp installed (most of them fail there too). Without it, the error above |
+| Pixels of decoded images | same: contourist's own PNG and JPEG readers are checked against Jimp 0.14, and leave to it any file they are not sure of |
+| A Jimp instance | same |
+| An image from another copy or version of Jimp, or any object with a `bitmap` of `width`, `height` and RGBA `data` | **differs**: accepted, where potrace rejects what its own copy of Jimp did not make |
+| `require('jimp')` in your own code | **differs**: install Jimp yourself; contourist no longer brings it |
 | URL inputs (an `http(s)://` string, or `{ url, headers }`) | **differs**: fetched with Node's `fetch` instead of through Jimp and phin. The SVG is the same, and a body that is not an image fails at decoding as before; but request headers no longer follow a redirect to another origin (potrace resends them, GHSA-x565-32qp-m3vf), and a network failure's error message is fetch's. Tests: `test/url-inputs.test.js` |
 
 ## Output

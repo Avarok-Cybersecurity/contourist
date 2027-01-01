@@ -3,8 +3,8 @@
 contourist is a drop-in replacement for the npm package potrace 2.1.8. Its
 public interface is potrace's, unchanged: the same four exports, the same two
 classes with the same keys, constants, defaults and messages, the same callback
-order and timing, and the same SVG text. The only intended differences are the
-two defect fixes listed in docs/COMPAT.md. This document says where each part of
+order and timing, and the same SVG text. The intended differences are listed in
+docs/COMPAT.md: two defect fixes, and Jimp being optional. This document says where each part of
 that interface is defined in the code, so that there is one place to change it.
 
 ## The one-line migration
@@ -13,8 +13,9 @@ that interface is defined in the code, so that there is one place to change it.
 const potrace = require('@avarok/contourist'); // was require('potrace')
 ```
 
-The package is CommonJS, like potrace, and depends on jimp ^0.14.0, as potrace
-does, so images decode to the same pixels. Requires Node.js 20 or later.
+The package is CommonJS, like potrace, and has no dependencies. It decodes PNG
+and JPEG files to the pixels of Jimp 0.14, which potrace uses, and calls Jimp,
+when the user has installed it, for any other. Requires Node.js 20 or later.
 
 ## Single sources
 
@@ -41,9 +42,10 @@ them with `--strict`.
 | `js/histogram.js` | the histogram class potrace keeps at `lib/types/Histogram` |
 | `js/bitmap.js` | the luminance bitmap kept as `_luminanceData` |
 | `js/svg.js` | SVG element and document text |
-| `js/load.js` | input to RGBA: Jimp instance, Buffer, path or URL |
-| `js/jimp-decoders.js` | the jpeg-js and exif-parser copies Jimp itself loads |
-| `js/engine.js` | the only module that calls WebAssembly |
+| `js/load.js` | input to RGBA: decoded image, Buffer, path or URL |
+| `js/jimp.js` | Jimp, if the user has installed it, or the error that names it |
+| `js/engine.js` | potrace's options as numbers; inflates PNG data |
+| `js/wasm.js` | the only module that calls WebAssembly |
 
 ## Behaviour worth knowing
 
@@ -51,7 +53,7 @@ them with `--strict`.
   contract is kept: `_bmToPathlist` and `_processPath` run on the first render
   after a load or a change of a tracing parameter, and the image traced then is
   the one rendered until a tracing parameter changes (a kept defect).
-- A Jimp instance loads synchronously; every other input completes later.
+- An image that is already decoded, such as a Jimp instance, loads synchronously; every other input completes later.
 - A decode failure reaches the callback as `err` (potrace throws it uncaught).
 - A width-1 image is traced (potrace never returns for most of them).
 
@@ -61,4 +63,6 @@ them with `--strict`.
 sy) -> Result<String, UnclosedPath>`: the `d` attribute of one traced layer,
 from 8-bit luminance. It also exposes the histogram, automatic threshold and
 multilevel search the JavaScript layer calls. `contourist-decode` exposes
-`decode_png(bytes) -> Option<Rgba>`. Neither crate performs I/O.
+`jpeg::decode(bytes) -> Option<Rgba>`, and for PNG `png::compressed` and
+`png::pixels`, between which the caller inflates the data. Neither crate
+performs I/O.

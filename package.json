@@ -31,7 +31,6 @@
   "files": [
     "js/*.js",
     "js/index.d.ts",
-    "js/wasm/contourist_wasm.js",
     "js/wasm/contourist_wasm_bg.wasm",
     "LICENSE-MIT",
     "LICENSE-APACHE",
@@ -56,11 +55,14 @@
     "oracle:install": "npm ci --prefix compat/oracle",
     "bench:fetch": "node bench/fetch.mjs"
   },
-  "dependencies": {
-    "jimp": "^0.14.0"
+  "peerDependenciesMeta": {
+    "jimp": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "22.20.7",
+    "jimp": "0.14.0",
     "typescript": "5.9.3"
   }
 }

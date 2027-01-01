@@ -15,9 +15,9 @@ published description of the tracing algorithm and the SVG standard (clean room;
 
 ## In one paragraph
 
-Images are still decoded by Jimp (MIT), the same decoder and version family potrace uses, so the
-pixels that reach the tracer are identical. From there everything runs in Rust compiled to
-WebAssembly: luminance and thresholding, histogram and automatic thresholds, path decomposition,
+PNG and JPEG files are decoded to exactly the pixels of Jimp 0.14 (MIT), the decoder potrace uses;
+Jimp itself, when installed, decodes the rest. From the file to the SVG everything runs in Rust compiled to
+WebAssembly: decoding, luminance and thresholding, histogram and automatic thresholds, path decomposition,
 polygon optimisation, curve fitting and SVG text, in one call per image over the RGBA buffer. The
 JS layer keeps potrace's classes, options, callbacks and errors.
 

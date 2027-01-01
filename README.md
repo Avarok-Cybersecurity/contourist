@@ -29,15 +29,16 @@ MIT OR Apache-2.0.
 
 **Status.** Version 0.1.1.
 
-**What it is.** contourist turns a raster image (PNG, JPEG, BMP, GIF, TIFF, or an already-decoded Jimp image) into an
+**What it is.** contourist turns a raster image (PNG, JPEG, an already-decoded Jimp image, or with Jimp installed
+BMP, GIF and TIFF) into an
 SVG of smooth outlines, either a single traced shape or a stack of posterized grey levels. It is a drop-in
 replacement for [potrace](https://www.npmjs.com/package/potrace) 2.1.8 on npm: the same functions, the same classes
 and every option, constant, method, callback and error, and byte-for-byte the same SVG.
 
 **Why it exists.** potrace is the usual way to vectorise logos, scans, icons and silhouettes in Node.js, and it is
 pure JavaScript: thresholding, path walking, curve fitting and SVG writing happen pixel by pixel in JavaScript
-objects. contourist keeps the same image decoding, so the pixels are identical, and does everything after it in Rust
-compiled to WebAssembly, in one call per image.
+objects, and it installs 76 other packages. contourist does the same work in Rust compiled to WebAssembly, from reading
+the PNG or JPEG file to writing the SVG, and [installs nothing else](docs/DEPENDENCIES.md).
 
 **How fast.** On an Apple M3 Max, tracing six real photographs and drawings end to end (file bytes in, SVG out) is
 **2.2× faster than potrace 2.1.8** on one thread (38.9 ms against 85.4 ms per image), 2.5× when the image is already
@@ -72,7 +73,7 @@ TypeScript declarations ship with the package.
 
 ## Migrating from potrace
 
-Change the `require`; nothing else:
+Change the `require`:
 
 ```diff
 - const potrace = require('potrace');
@@ -80,7 +81,15 @@ Change the `require`; nothing else:
 ```
 
 In `package.json`, replace `"potrace": "^2.1.8"` with `"@avarok/contourist": "0.1.1"`.
-The pin is exact, so no later version reaches you before you choose it. Item-by-item status,
+The pin is exact, so no later version reaches you before you choose it.
+
+**Do you trace BMP, GIF or TIFF files?** Then also run `npm install --save-exact jimp@0.14.0`. potrace brings Jimp and the
+75 packages under it; contourist reads PNG and JPEG itself and uses Jimp, if you have installed it, for everything else.
+Without it, such a file gives your callback an error that says so (`err.code` is `ERR_JIMP_NOT_INSTALLED`). The same
+goes for damaged PNG and JPEG files. If your own code calls `require('jimp')`, add Jimp for that too: it may have been
+there only because potrace brought it.
+
+Item-by-item status,
 including the two behaviours contourist fixes on purpose (a one-pixel-wide image no longer hangs, and a decode
 error reaches your callback instead of being thrown uncaught): [docs/COMPAT.md](docs/COMPAT.md).
 
@@ -117,7 +126,7 @@ Machine: Apple M3 Max, 16 cores, 64 GB, Darwin 27.2.0 arm64, Node 22.23.2. Each 
 
 | library | version measured | API | licence | how it traces | [dependencies](docs/DEPENDENCIES.md), all levels |
 |---|---|---|---|---|---:|
-| **contourist** | 0.1.0 | potrace 2.1 | MIT OR Apache-2.0 | Rust in WebAssembly, one call per image; same decoding as potrace | 90: 76 installed, 14 built in |
+| **contourist** | 0.1.0 | potrace 2.1 | MIT OR Apache-2.0 | Rust in WebAssembly, one call per image; same pixels as potrace | 0 |
 | potrace (npm) | 2.1.8 | potrace | GPL-2.0 | pure JavaScript, per-pixel objects | 76 |
 
 Other tracers, such as `imagetracerjs` and VTracer, trace colour images with different algorithms and output; they
@@ -127,8 +136,10 @@ are not drop-in replacements and were not measured.
 
 - One machine: an Apple M3 Max under macOS, Node 22. CI runs the tests on Linux, macOS and Windows with Node 20 and
   22, but the speed was not measured there.
-- Decoding is unchanged, so the end-to-end gain is smaller than the tracing gain: for a large JPEG, Jimp's decoder
-  is most of the time and contourist cannot shorten it.
+- The table is for 0.1.0, which still read JPEG files with Jimp's decoder. Reading them itself is faster, but has not
+  been measured on this machine yet.
+- The PNG and JPEG readers are compared with Jimp on thousands of random files of every kind, whole and damaged. A
+  camera or program may still write something that none of them has; such a file goes to Jimp or gives an error.
 - Output equality is checked by potrace's own suite (42 tests), 1,258 recorded behaviours and differential tests on
   random images (10,000 in CI and locally, plus 3,000 more on a fresh seed range). No difference is known; that does
   not prove there are none.
@@ -139,13 +150,13 @@ are not drop-in replacements and were not measured.
 ## Compatibility
 
 Node.js 20 or newer, on any platform: the package is JavaScript plus one WebAssembly module, with no native build
-step. It depends on Jimp 0.14, the decoder potrace uses. Every public name, option, constant and error is listed in
+step and no dependency. Jimp 0.14 is optional. Every public name, option, constant and error is listed in
 [docs/COMPAT.md](docs/COMPAT.md).
 
 ## How it works
 
-Jimp decodes the image, as in potrace (PNG is decoded by a WebAssembly decoder checked against Jimp's pixels, JPEG by
-the jpeg-js copy Jimp loads). The RGBA pixels are copied once into WebAssembly memory. There, the Rust core computes
+PNG and JPEG files are decoded in WebAssembly (Node's own zlib inflates PNG data) to exactly the pixels of Jimp 0.14, the
+decoder potrace uses; any other file goes to Jimp if it is installed. The Rust core computes
 luminance and the threshold (including potrace's automatic threshold), packs the bitmap, decomposes it into paths,
 optimises each polygon, fits and merges Bézier curves, and writes the SVG text with a number formatter that rounds
 exactly like JavaScript's `toFixed`. Posterize computes every layer from one histogram. The JavaScript layer keeps

@@ -7,10 +7,14 @@ that they are current, so nothing here is typed by hand.
 
 ## Contenders
 
-- **contourist**: this repository, with its pinned jimp ^0.14.0 (lock file).
+- **contourist**: this repository.
 - **potrace 2.1.8**: installed from npm in `compat/oracle/` with exact pins
-  (`potrace` 2.1.8, `jimp` 0.14.0, and a lock file). Each library decodes with
-  its own Jimp copy.
+  (`potrace` 2.1.8, `jimp` 0.14.0, and a lock file). It decodes with its own
+  Jimp copy.
+- **contourist-released**, with `--contender`: the last version on npm, from
+  `bench/released/`. The Bench workflow compares it with this tree on GitHub's
+  Linux, Linux arm64 and macOS runners and prints a table
+  (`scripts/bench/compare.mjs`).
 
 ## Inputs
 

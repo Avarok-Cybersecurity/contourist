@@ -25,4 +25,4 @@ threads, since each worker gains the same per-image speed-up.
 Measured on the same machine (the [benchmark](05-bench.md)): end to end 2.2× on one thread and
 3.1× at 16 workers, which meets the end-to-end prediction; posterize 8.3×. The trace step alone
 (already-decoded input) is 2.5×, short of the predicted 4×; where the remaining time goes
-has not been profiled yet.
+has not been profiled yet. These figures are for 0.1.0, which read JPEG files with Jimp's decoder.

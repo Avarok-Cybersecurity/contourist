@@ -6,6 +6,18 @@ All notable changes to contourist are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **contourist has no dependencies; 0.1.1 had 90 and potrace has 76.** It reads PNG and JPEG files itself, with the
+  same pixels as before. What you must do:
+  - To trace BMP, GIF or TIFF files, install Jimp yourself: `npm install --save-exact jimp@0.14.0`. Without it the callback
+    gets an error that says so (`err.code` is `ERR_JIMP_NOT_INSTALLED`), as it does for a damaged PNG or JPEG file.
+  - If your own code calls `require('jimp')`, install it too. contourist no longer brings it.
+  - Otherwise nothing.
+- JPEG files are read in WebAssembly instead of JavaScript, which is faster.
+- A decoded image may come from any copy or version of Jimp, or be any object with a `bitmap`. Before, an image from a
+  copy of Jimp other than contourist's own was refused.
+
 ### Documentation
 
 - Every shown install line pins the exact version, and [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) counts the

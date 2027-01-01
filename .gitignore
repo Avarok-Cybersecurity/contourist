@@ -10,3 +10,4 @@ site/node_modules
 js/wasm/
 bench/inputs/
 compat/oracle/node_modules/
+bench/released/node_modules/
